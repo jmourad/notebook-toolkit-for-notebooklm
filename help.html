@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBLM Toolkit for NotebookLM</title>
+  <link rel="stylesheet" href="help.css">
+  <script defer src="locale-utils.js"></script>
+  <script defer src="help.js"></script>
+</head>
+<body>
+  <main class="help-shell">
+    <header class="hero">
+      <div class="hero-copy-col">
+        <div class="hero-eyebrow" data-i18n="extName"></div>
+        <h1 data-i18n="helpTitle"></h1>
+        <p class="hero-copy" data-i18n="helpSubtitle"></p>
+        <div class="hero-actions">
+          <button id="help-open-notebook" class="btn btn-secondary" type="button" data-i18n="helpOpenNotebook"></button>
+          <button id="help-open-support" class="btn btn-primary" type="button" data-i18n="supportCta"></button>
+        </div>
+        <div id="help-version" class="hero-version"></div>
+        <div class="hero-locale">
+          <label class="hero-locale__label" for="help-language-select" data-i18n="languageSelectorLabel"></label>
+          <select id="help-language-select" class="hero-locale__select"></select>
+          <div class="hero-locale__hint" data-i18n="languageSelectorHint"></div>
+        </div>
+      </div>
+
+      <div class="hero-demo">
+        <section class="mock-panel mock-panel-sources">
+          <div class="mock-panel__header" data-i18n="helpMockSourcesPanel"></div>
+          <div class="mock-panel__body">
+            <button class="mock-source-btn mock-source-btn-light" type="button" disabled>
+              <span class="mock-icon">+</span>
+              <span data-i18n="helpMockAddSources"></span>
+            </button>
+            <button class="mock-source-btn mock-source-btn-green" type="button" disabled>
+              <span class="mock-icon">1≡</span>
+              <span data-i18n="sourceNumberAll"></span>
+            </button>
+            <button class="mock-source-btn mock-source-btn-blue" type="button" disabled>
+              <span class="mock-icon">⇅</span>
+              <span data-i18n="sourceSortAll"></span>
+            </button>
+            <button class="mock-source-btn mock-source-btn-red" type="button" disabled>
+              <span class="mock-icon">🗑</span>
+              <span data-i18n="sourceDeleteAll"></span>
+            </button>
+
+            <div class="mock-search-card">
+              <div class="mock-search-top">
+                <span class="mock-search-icon">⌕</span>
+                <input type="text" disabled data-i18n-placeholder="helpMockSearchPlaceholder" placeholder="">
+                <span class="mock-search-arrow">➜</span>
+              </div>
+              <div class="mock-chip-row">
+                <span class="mock-chip" data-i18n="sourceTypeWeb"></span>
+                <span class="mock-chip" data-i18n="helpMockFastResearch"></span>
+              </div>
+            </div>
+
+            <div class="mock-list-head" data-i18n="helpMockSelectAllSources"></div>
+            <div class="mock-source-row">
+              <span class="mock-source-file mock-source-file-pdf">PDF</span>
+              <span class="mock-source-name">Managing Customer Experiences in an...</span>
+              <span class="mock-check">✓</span>
+            </div>
+            <div class="mock-source-row">
+              <span class="mock-source-file mock-source-file-web">M</span>
+              <span class="mock-source-name">15 Predictions That Will Redefine...</span>
+              <span class="mock-check">✓</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="mock-panel mock-panel-studio">
+          <div class="mock-panel__header" data-i18n="helpMockStudioPanel"></div>
+          <div class="mock-panel__body">
+            <div class="mock-studio-grid">
+              <button class="mock-studio-card mock-card-audio" type="button" disabled><span data-i18n="helpMockAudioOverview"></span></button>
+              <button class="mock-studio-card mock-card-slide" type="button" disabled><span data-i18n="helpMockSlideDeck"></span></button>
+              <button class="mock-studio-card mock-card-video" type="button" disabled><span data-i18n="helpMockVideoOverview"></span></button>
+              <button class="mock-studio-card mock-card-mindmap" type="button" disabled><span data-i18n="helpMockMindMap"></span></button>
+              <button class="mock-studio-card mock-card-report" type="button" disabled><span data-i18n="helpMockReports"></span></button>
+              <button class="mock-studio-card mock-card-flash" type="button" disabled><span data-i18n="helpMockFlashcards"></span></button>
+              <button class="mock-studio-card mock-card-quiz" type="button" disabled><span data-i18n="helpMockQuiz"></span></button>
+              <button class="mock-studio-card mock-card-data" type="button" disabled><span data-i18n="helpMockDataTable"></span></button>
+              <button class="mock-studio-card mock-card-download" type="button" disabled><span data-i18n="downloadAll"></span></button>
+              <button class="mock-studio-card mock-card-export" type="button" disabled><span data-i18n="exportAll"></span></button>
+              <button class="mock-studio-card mock-card-briefing" type="button" disabled><span data-i18n="briefingPortalBtn"></span></button>
+              <button class="mock-studio-card mock-card-number" type="button" disabled><span data-i18n="numberAll"></span></button>
+              <button class="mock-studio-card mock-card-delete" type="button" disabled><span data-i18n="deleteAll"></span></button>
+              <a class="mock-studio-card mock-card-support" href="https://buymeacoffee.com/jmourad" target="_blank" rel="noopener noreferrer"><span data-i18n="supportCtaShort"></span></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <section class="help-section">
+      <div class="section-head">
+        <h2 data-i18n="helpSectionVisual"></h2>
+        <p data-i18n="helpVisualIntro"></p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3 data-i18n="helpVisualPanelSourcesTitle"></h3>
+          <p data-i18n="helpVisualSourcesBody"></p>
+          <div class="mini-demo-row">
+            <span class="mini-demo-pill mini-demo-green" data-i18n="sourceNumberAll"></span>
+            <span class="mini-demo-pill mini-demo-blue" data-i18n="sourceSortAll"></span>
+            <span class="mini-demo-pill mini-demo-red" data-i18n="sourceDeleteAll"></span>
+          </div>
+        </article>
+        <article class="detail-card">
+          <h3 data-i18n="helpVisualPanelStudioTitle"></h3>
+          <p data-i18n="helpVisualStudioBody"></p>
+          <div class="mini-demo-grid">
+            <span class="mini-demo-pill mini-demo-blue" data-i18n="downloadAll"></span>
+            <span class="mini-demo-pill mini-demo-purple" data-i18n="exportAll"></span>
+            <span class="mini-demo-pill mini-demo-mint" data-i18n="briefingPortalBtn"></span>
+            <span class="mini-demo-pill mini-demo-green" data-i18n="numberAll"></span>
+            <span class="mini-demo-pill mini-demo-red" data-i18n="deleteAll"></span>
+            <span class="mini-demo-pill mini-demo-yellow" data-i18n="supportCtaShort"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <div class="section-head">
+        <h2 data-i18n="helpSectionFlow"></h2>
+        <p data-i18n="helpFlowLead"></p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-card">
+          <div class="flow-step">1</div>
+          <h3 data-i18n="helpFlowStep1Title"></h3>
+          <p data-i18n="helpFlowStep1Body"></p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-step">2</div>
+          <h3 data-i18n="helpFlowStep2Title"></h3>
+          <p data-i18n="helpFlowStep2Body"></p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-step">3</div>
+          <h3 data-i18n="helpFlowStep3Title"></h3>
+          <p data-i18n="helpFlowStep3Body"></p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-step">4</div>
+          <h3 data-i18n="helpFlowStep4Title"></h3>
+          <p data-i18n="helpFlowStep4Body"></p>
+        </article>
+      </div>
+      <article class="formula-card">
+        <div class="example-label" data-i18n="helpPathFormulaTitle"></div>
+        <p class="formula-copy" data-i18n="helpPathFormulaBody"></p>
+        <code>[Browser Downloads Folder] / [Folder you type] / [Artifact type] / [Clean file name]</code>
+      </article>
+      <div class="example-grid">
+        <div class="example-card">
+          <div class="example-label" data-i18n="helpArtifactExampleLabel"></div>
+          <code>[Browser download folder]/NotebookLM/Report/My artifact.html</code>
+        </div>
+        <div class="example-card">
+          <div class="example-label" data-i18n="helpMindmapExampleLabel"></div>
+          <code>[Browser download folder]/NotebookLM/Mindmaps/My map/My map.mm</code>
+        </div>
+        <div class="example-card">
+          <div class="example-label" data-i18n="helpPortalExampleLabel"></div>
+          <code>[Browser download folder]/Client-2026/index.html
+[Browser download folder]/Client-2026/Portal Assets/notebook-briefing.html</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <div class="section-head">
+        <h2 data-i18n="helpSectionFeatureDetail"></h2>
+        <p data-i18n="helpFeatureDetailIntro"></p>
+      </div>
+      <div class="feature-deep-grid">
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-blue" data-i18n="downloadAll"></span></div>
+          <h3 data-i18n="helpFeatureDownloadTitle"></h3>
+          <p data-i18n="helpFeatureDownloadBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-purple" data-i18n="exportAll"></span></div>
+          <h3 data-i18n="helpFeatureExportTitle"></h3>
+          <p data-i18n="helpFeatureExportBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo feature-demo-stack">
+            <div class="mini-demo-row">
+              <span class="mini-demo-pill mini-demo-blue" data-i18n="artifactExportMenuPdf"></span>
+              <span class="mini-demo-pill mini-demo-green" data-i18n="artifactExportMenuDoc"></span>
+            </div>
+            <div class="mini-demo-row">
+              <span class="mini-demo-pill mini-demo-yellow" data-i18n="artifactExportMenuXls"></span>
+              <span class="mini-demo-pill mini-demo-red" data-i18n="artifactExportMenuCsv"></span>
+            </div>
+          </div>
+          <h3 data-i18n="helpFeatureArtifactExportTitle"></h3>
+          <p data-i18n="helpFeatureArtifactExportBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-mint" data-i18n="briefingPortalBtn"></span></div>
+          <h3 data-i18n="helpFeatureBriefingTitle"></h3>
+          <p data-i18n="helpFeatureBriefingBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-green" data-i18n="numberAll"></span></div>
+          <h3 data-i18n="helpFeatureNumberTitle"></h3>
+          <p data-i18n="helpFeatureNumberBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-red" data-i18n="deleteAll"></span></div>
+          <h3 data-i18n="helpFeatureDeleteTitle"></h3>
+          <p data-i18n="helpFeatureDeleteBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-green" data-i18n="sourceNumberAll"></span></div>
+          <h3 data-i18n="helpFeatureSourceNumberTitle"></h3>
+          <p data-i18n="helpFeatureSourceNumberBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-blue" data-i18n="sourceSortAll"></span></div>
+          <h3 data-i18n="helpFeatureSourceSortTitle"></h3>
+          <p data-i18n="helpFeatureSourceSortBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-red" data-i18n="sourceDeleteAll"></span></div>
+          <h3 data-i18n="helpFeatureSourceDeleteTitle"></h3>
+          <p data-i18n="helpFeatureSourceDeleteBody"></p>
+        </article>
+        <article class="feature-deep-card">
+          <div class="feature-demo"><span class="mini-demo-pill mini-demo-purple" data-i18n="mindmapExportModalTitle"></span></div>
+          <h3 data-i18n="helpFeatureMindmapDetailTitle"></h3>
+          <p data-i18n="helpFeatureMindmapDetailBody"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <div class="section-head">
+        <h2 data-i18n="helpSectionExpectations"></h2>
+        <p data-i18n="helpExpectationsLead"></p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3 data-i18n="helpExpectation1Title"></h3>
+          <p data-i18n="helpExpectation1Body"></p>
+        </article>
+        <article class="detail-card">
+          <h3 data-i18n="helpExpectation2Title"></h3>
+          <p data-i18n="helpExpectation2Body"></p>
+        </article>
+        <article class="detail-card">
+          <h3 data-i18n="helpExpectation3Title"></h3>
+          <p data-i18n="helpExpectation3Body"></p>
+        </article>
+        <article class="detail-card">
+          <h3 data-i18n="helpExpectation4Title"></h3>
+          <p data-i18n="helpExpectation4Body"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <div class="section-head">
+        <h2 data-i18n="helpSectionBrowser"></h2>
+        <p data-i18n="helpBrowserBody"></p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3 data-i18n="helpDownloadsRootTitle"></h3>
+          <p data-i18n="helpDownloadsRootBody"></p>
+        </article>
+        <article class="detail-card detail-card-browser-warning">
+          <h3 data-i18n="helpBrowserPopupsTitle"></h3>
+          <p data-i18n="helpBrowserPopupsBody"></p>
+          <ul class="tips-list help-browser-list">
+            <li data-i18n="helpBrowserPopupsStep1"></li>
+            <li data-i18n="helpBrowserPopupsStep2"></li>
+            <li data-i18n="helpBrowserPopupsStep3"></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="help-section">
+      <h2 data-i18n="helpSectionTips"></h2>
+      <ul class="tips-list">
+        <li data-i18n="helpTip1"></li>
+        <li data-i18n="helpTip2"></li>
+        <li data-i18n="helpTip3"></li>
+        <li data-i18n="helpTip4"></li>
+        <li data-i18n="helpTip5"></li>
+        <li data-i18n="helpTip6"></li>
+        <li data-i18n="helpTip7"></li>
+      </ul>
+    </section>
+
+    <section class="help-section">
+      <h2 data-i18n="helpSectionPrivacy"></h2>
+      <p data-i18n="helpPrivacyBody"></p>
+    </section>
+
+    <section class="help-section support-section">
+      <h2 data-i18n="helpSectionSupport"></h2>
+      <p data-i18n="helpSupportBody"></p>
+      <button id="help-open-support-bottom" class="btn btn-primary" type="button" data-i18n="supportCta"></button>
+    </section>
+  </main>
+</body>
+</html>

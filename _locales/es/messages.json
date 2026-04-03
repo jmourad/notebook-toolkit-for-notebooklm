@@ -1,0 +1,2013 @@
+{
+    "extName": {
+        "message": "NBLM Toolkit for NotebookLM",
+        "description": "Localized message for extName"
+    },
+    "extDescription": {
+        "message": "Toolkit para descargar, exportar, numerar, ordenar y eliminar contenido de NotebookLM, además de crear briefings y portales locales.",
+        "description": "Localized message for extDescription"
+    },
+    "actionTitle": {
+        "message": "NBLM Toolkit for NotebookLM",
+        "description": "Localized message for actionTitle"
+    },
+    "downloadAll": {
+        "message": "Descargar",
+        "description": "Localized message for downloadAll"
+    },
+    "exportAll": {
+        "message": "Exportar",
+        "description": "Localized message for exportAll"
+    },
+    "deleteAll": {
+        "message": "Eliminar",
+        "description": "Localized message for deleteAll"
+    },
+    "scanning": {
+        "message": "Escaneando...",
+        "description": "Localized message for scanning"
+    },
+    "downloading": {
+        "message": "Descargando $COUNT$ elementos...",
+        "description": "Localized message for downloading",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "noArtifacts": {
+        "message": "¡No se encontraron artefactos!",
+        "description": "Localized message for noArtifacts"
+    },
+    "started": {
+        "message": "Se inició la descarga de $COUNT$ archivos",
+        "description": "Localized message for started",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "modalTitle": {
+        "message": "Configurar descarga",
+        "description": "Localized message for modalTitle"
+    },
+    "exportModalTitle": {
+        "message": "Exportar contenido",
+        "description": "Localized message for exportModalTitle"
+    },
+    "exportScopeLabel": {
+        "message": "¿Qué quieres exportar?",
+        "description": "Localized message for exportScopeLabel"
+    },
+    "exportScopeNotebook": {
+        "message": "Cuaderno actual",
+        "description": "Localized message for exportScopeNotebook"
+    },
+    "exportScopeNotebookHint": {
+        "message": "Exporta el chat visible, el resumen y la estructura de la conversación.",
+        "description": "Localized message for exportScopeNotebookHint"
+    },
+    "exportScopeNotes": {
+        "message": "Notas guardadas",
+        "description": "Localized message for exportScopeNotes"
+    },
+    "exportScopeNotesHint": {
+        "message": "Recopila las notas guardadas seleccionadas y las combina en un único archivo.",
+        "description": "Localized message for exportScopeNotesHint"
+    },
+    "exportFormatLabel": {
+        "message": "Formato de salida",
+        "description": "Localized message for exportFormatLabel"
+    },
+    "exportFormatPdf": {
+        "message": "PDF",
+        "description": "Localized message for exportFormatPdf"
+    },
+    "exportFormatPdfHint": {
+        "message": "Ideal para imprimir, archivar y compartir con un diseño fijo.",
+        "description": "Localized message for exportFormatPdfHint"
+    },
+    "exportFormatDoc": {
+        "message": "DOC",
+        "description": "Localized message for exportFormatDoc"
+    },
+    "exportFormatDocHint": {
+        "message": "Genera un documento compatible con Word a partir del HTML exportado.",
+        "description": "Localized message for exportFormatDocHint"
+    },
+    "exportFormatHtml": {
+        "message": "HTML",
+        "description": "Localized message for exportFormatHtml"
+    },
+    "exportFormatHtmlHint": {
+        "message": "Crea una pagina briefing independiente con el resumen visible, las fuentes, los artefactos de Studio y el chat.",
+        "description": "Localized message for exportFormatHtmlHint"
+    },
+    "exportNotesListLabel": {
+        "message": "Notas guardadas a incluir",
+        "description": "Localized message for exportNotesListLabel"
+    },
+    "exportNoSavedNotes": {
+        "message": "Ahora mismo no hay notas guardadas visibles en Studio.",
+        "description": "Localized message for exportNoSavedNotes"
+    },
+    "exportModalHint": {
+        "message": "Las exportaciones generadas se guardan dentro de NotebookLM/Exports usando el título del cuaderno como carpeta.",
+        "description": "Localized message for exportModalHint"
+    },
+    "exportStartBtn": {
+        "message": "Exportar",
+        "description": "Localized message for exportStartBtn"
+    },
+    "briefingPortalBtn": {
+        "message": "Briefing",
+        "description": "Localized message for briefingPortalBtn"
+    },
+    "reportExportPdfBtn": {
+        "message": "PDF",
+        "description": "Localized message for reportExportPdfBtn"
+    },
+    "reportExportDocBtn": {
+        "message": "DOC",
+        "description": "Localized message for reportExportDocBtn"
+    },
+    "artifactExportStatusTitle": {
+        "message": "Exportando artefacto",
+        "description": "Localized message for artifactExportStatusTitle"
+    },
+    "artifactExportOpening": {
+        "message": "Abriendo artefacto...",
+        "description": "Localized message for artifactExportOpening"
+    },
+    "artifactExportPreparing": {
+        "message": "Preparando el contenido del artefacto...",
+        "description": "Localized message for artifactExportPreparing"
+    },
+    "artifactExportSuccess": {
+        "message": "Artefacto exportado como",
+        "description": "Localized message for artifactExportSuccess"
+    },
+    "artifactExportError": {
+        "message": "No se pudo exportar el artefacto.",
+        "description": "Localized message for artifactExportError"
+    },
+    "artifactExportUnavailable": {
+        "message": "No se pudo exportar el artefacto abierto.",
+        "description": "Localized message for artifactExportUnavailable"
+    },
+    "artifactExportSubtitle": {
+        "message": "Exportacion de artefacto de NotebookLM",
+        "description": "Localized message for artifactExportSubtitle"
+    },
+    "dataTableExportSubtitle": {
+        "message": "Exportacion de tabla de datos de NotebookLM",
+        "description": "Localized message for dataTableExportSubtitle"
+    },
+    "artifactExportSummaryIntro": {
+        "message": "Exportado desde el visor de artefactos abierto actualmente en NotebookLM.",
+        "description": "Localized message for artifactExportSummaryIntro"
+    },
+    "dataTableExportSummaryIntro": {
+        "message": "Exportado desde el visor de tablas de datos abierto actualmente en NotebookLM.",
+        "description": "Localized message for dataTableExportSummaryIntro"
+    },
+    "artifactExportSummaryNotebook": {
+        "message": "Cuaderno: $1",
+        "description": "Localized message for artifactExportSummaryNotebook"
+    },
+    "artifactExportMenuPdf": {
+        "message": "Descargar PDF",
+        "description": "Localized message for artifactExportMenuPdf"
+    },
+    "artifactExportMenuDoc": {
+        "message": "Descargar DOC",
+        "description": "Localized message for artifactExportMenuDoc"
+    },
+    "artifactExportMenuXls": {
+        "message": "Descargar XLS",
+        "description": "Localized message for artifactExportMenuXls"
+    },
+    "artifactExportMenuCsv": {
+        "message": "Descargar CSV",
+        "description": "Localized message for artifactExportMenuCsv"
+    },
+    "artifactExportArtifactMissing": {
+        "message": "No se pudo encontrar el artefacto en la biblioteca.",
+        "description": "Localized message for artifactExportArtifactMissing"
+    },
+    "dataTableExportXlsBtn": {
+        "message": "XLS",
+        "description": "Localized message for dataTableExportXlsBtn"
+    },
+    "dataTableExportCsvBtn": {
+        "message": "CSV",
+        "description": "Localized message for dataTableExportCsvBtn"
+    },
+    "dataTableExportMissing": {
+        "message": "No se pudo extraer la tabla de datos para exportarla como hoja de calculo.",
+        "description": "Localized message for dataTableExportMissing"
+    },
+    "reportExportStatusTitle": {
+        "message": "Exportando informe",
+        "description": "Localized message for reportExportStatusTitle"
+    },
+    "reportExportPreparing": {
+        "message": "Preparando el contenido del informe...",
+        "description": "Localized message for reportExportPreparing"
+    },
+    "reportExportSuccess": {
+        "message": "Informe exportado como",
+        "description": "Localized message for reportExportSuccess"
+    },
+    "reportExportError": {
+        "message": "No se pudo exportar el informe.",
+        "description": "Localized message for reportExportError"
+    },
+    "reportExportUnavailable": {
+        "message": "No se pudo exportar el informe abierto.",
+        "description": "Localized message for reportExportUnavailable"
+    },
+    "reportExportSubtitle": {
+        "message": "Exportación de informe de NotebookLM",
+        "description": "Localized message for reportExportSubtitle"
+    },
+    "reportExportSummaryIntro": {
+        "message": "Exportado desde el visor de informes abierto actualmente en NotebookLM.",
+        "description": "Localized message for reportExportSummaryIntro"
+    },
+    "reportExportSummaryNotebook": {
+        "message": "Cuaderno: $1",
+        "description": "Localized message for reportExportSummaryNotebook"
+    },
+    "briefingModalTitle": {
+        "message": "Crear portal briefing",
+        "description": "Localized message for briefingModalTitle"
+    },
+    "briefingStartBtn": {
+        "message": "Crear portal",
+        "description": "Localized message for briefingStartBtn"
+    },
+    "briefingPreviewLabel": {
+        "message": "Artefactos a incluir",
+        "description": "Localized message for briefingPreviewLabel"
+    },
+    "briefingFolderPlaceholder": {
+        "message": "Nombre de la carpeta del portal...",
+        "description": "Localized message for briefingFolderPlaceholder"
+    },
+    "briefingFilterLabel": {
+        "message": "Filtro por prefijo de artefacto",
+        "description": "Localized message for briefingFilterLabel"
+    },
+    "briefingFilterPlaceholder": {
+        "message": "Prefijo opcional para limitar el contenido del portal",
+        "description": "Localized message for briefingFilterPlaceholder"
+    },
+    "briefingFilterHint": {
+        "message": "Selecciona los artefactos de NotebookLM que se descargaran y se integraran dentro del portal.",
+        "description": "Localized message for briefingFilterHint"
+    },
+    "briefingStatusCollecting": {
+        "message": "Recopilando recursos locales de NotebookLM",
+        "description": "Localized message for briefingStatusCollecting"
+    },
+    "briefingStatusDownloading": {
+        "message": "Descargando artefactos seleccionados...",
+        "description": "Localized message for briefingStatusDownloading"
+    },
+    "briefingStatusNotes": {
+        "message": "Exportando notas guardadas...",
+        "description": "Localized message for briefingStatusNotes"
+    },
+    "briefingStatusBuilding": {
+        "message": "Construyendo portal briefing",
+        "description": "Localized message for briefingStatusBuilding"
+    },
+    "briefingStatusPortal": {
+        "message": "Creando paginas del portal...",
+        "description": "Localized message for briefingStatusPortal"
+    },
+    "briefingSuccess": {
+        "message": "Portal briefing creado ($COUNT$ recursos)",
+        "description": "Localized message for briefingSuccess",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "briefingError": {
+        "message": "No se pudo crear el portal briefing.",
+        "description": "Localized message for briefingError"
+    },
+    "briefingResultTitle": {
+        "message": "Portal briefing listo",
+        "description": "Localized message for briefingResultTitle"
+    },
+    "briefingResultIntro": {
+        "message": "El portal se creo correctamente con $COUNT$ recursos. Aqui tienes la ruta y el enlace local del archivo principal.",
+        "description": "Localized message for briefingResultIntro",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "briefingResultPortalPathLabel": {
+        "message": "Archivo del portal",
+        "description": "Localized message for briefingResultPortalPathLabel"
+    },
+    "briefingResultPortalLinkLabel": {
+        "message": "Enlace local",
+        "description": "Localized message for briefingResultPortalLinkLabel"
+    },
+    "briefingResultManifestPathLabel": {
+        "message": "Archivo de manifiesto",
+        "description": "Localized message for briefingResultManifestPathLabel"
+    },
+    "briefingResultOpenPortalBtn": {
+        "message": "Abrir portal",
+        "description": "Localized message for briefingResultOpenPortalBtn"
+    },
+    "briefingResultShowFolderBtn": {
+        "message": "Mostrar en carpeta",
+        "description": "Localized message for briefingResultShowFolderBtn"
+    },
+    "briefingResultOpenPortalError": {
+        "message": "No se pudo abrir el archivo del portal.",
+        "description": "Localized message for briefingResultOpenPortalError"
+    },
+    "briefingResultShowFolderError": {
+        "message": "No se pudo mostrar la carpeta del portal.",
+        "description": "Localized message for briefingResultShowFolderError"
+    },
+    "folderLabel": {
+        "message": "Carpeta de destino",
+        "description": "Localized message for folderLabel"
+    },
+    "folderPlaceholder": {
+        "message": "Nombre de la carpeta...",
+        "description": "Localized message for folderPlaceholder"
+    },
+    "prefixLabel": {
+        "message": "Filtro por prefijo",
+        "description": "Localized message for prefixLabel"
+    },
+    "prefixPlaceholder": {
+        "message": "Ej.: M-1 (deja vacío para descargar todo)",
+        "description": "Localized message for prefixPlaceholder"
+    },
+    "prefixHint": {
+        "message": "Solo se descargarán los archivos cuyo nombre empiece por este texto. Déjalo vacío para descargar todos.",
+        "description": "Localized message for prefixHint"
+    },
+    "previewLabel": {
+        "message": "Archivos que coinciden",
+        "description": "Localized message for previewLabel"
+    },
+    "noMatches": {
+        "message": "No se encontraron coincidencias",
+        "description": "Localized message for noMatches"
+    },
+    "moreItems": {
+        "message": "más",
+        "description": "Localized message for moreItems"
+    },
+    "cancelBtn": {
+        "message": "Cancelar",
+        "description": "Localized message for cancelBtn"
+    },
+    "startBtn": {
+        "message": "Descargar",
+        "description": "Localized message for startBtn"
+    },
+    "queueFinished": {
+        "message": "Cola finalizada",
+        "description": "Localized message for queueFinished"
+    },
+    "selectAll": {
+        "message": "Todos",
+        "description": "Localized message for selectAll"
+    },
+    "selectNone": {
+        "message": "Ninguno",
+        "description": "Localized message for selectNone"
+    },
+    "deleteModalTitle": {
+        "message": "Eliminar artefactos",
+        "description": "Localized message for deleteModalTitle"
+    },
+    "deletePrefixLabel": {
+        "message": "Filtro por prefijo",
+        "description": "Localized message for deletePrefixLabel"
+    },
+    "deletePrefixPlaceholder": {
+        "message": "Ej.: M-1 (deja vacío para eliminar todo)",
+        "description": "Localized message for deletePrefixPlaceholder"
+    },
+    "deletePrefixHint": {
+        "message": "Solo se eliminarán los archivos cuyo nombre empiece por este texto. Déjalo vacío para eliminar todos los artefactos.",
+        "description": "Localized message for deletePrefixHint"
+    },
+    "deletePreviewLabel": {
+        "message": "Archivos a eliminar",
+        "description": "Localized message for deletePreviewLabel"
+    },
+    "deleteNextBtn": {
+        "message": "Eliminar selección",
+        "description": "Localized message for deleteNextBtn"
+    },
+    "deleteAllBtn": {
+        "message": "Eliminar todo",
+        "description": "Localized message for deleteAllBtn"
+    },
+    "confirmTitle": {
+        "message": "¿Estás seguro?",
+        "description": "Localized message for confirmTitle"
+    },
+    "confirmDeleteAll": {
+        "message": "Vas a eliminar todos los artefactos ($COUNT$ elementos). Esta acción no se puede deshacer.",
+        "description": "Localized message for confirmDeleteAll",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "confirmDeleteSelected": {
+        "message": "Vas a eliminar $COUNT$ artefactos seleccionados. Esta acción no se puede deshacer.",
+        "description": "Localized message for confirmDeleteSelected",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "confirmWarning": {
+        "message": "Aviso: Los artefactos eliminados no se pueden recuperar. Asegúrate de haber descargado los que necesites.",
+        "description": "Localized message for confirmWarning"
+    },
+    "confirmDeleteBtn": {
+        "message": "Sí, eliminar",
+        "description": "Localized message for confirmDeleteBtn"
+    },
+    "deleting": {
+        "message": "Eliminando",
+        "description": "Localized message for deleting"
+    },
+    "deleteFinished": {
+        "message": "Eliminación finalizada",
+        "description": "Localized message for deleteFinished"
+    },
+    "numberAll": {
+        "message": "Numerar",
+        "description": "Localized message for numberAll"
+    },
+    "numberModalTitle": {
+        "message": "Numerar artefactos",
+        "description": "Localized message for numberModalTitle"
+    },
+    "numberLabel": {
+        "message": "Número de lote",
+        "description": "Localized message for numberLabel"
+    },
+    "numberHint": {
+        "message": "Se usará este número como prefijo (N-título). Se sugiere $SUGGESTED$ porque es el siguiente disponible.",
+        "description": "Localized message for numberHint",
+        "placeholders": {
+            "suggested": {
+                "content": "$1"
+            }
+        }
+    },
+    "numberSelectionHint": {
+        "message": "Los artefactos que ya tienen prefijo se dejan bloqueados para evitar renumeraciones accidentales.",
+        "description": "Localized message for numberSelectionHint"
+    },
+    "numberPreviewLabel": {
+        "message": "Artefactos a numerar",
+        "description": "Localized message for numberPreviewLabel"
+    },
+    "numberStartBtn": {
+        "message": "Aplicar numeración",
+        "description": "Localized message for numberStartBtn"
+    },
+    "numberAlreadyNumbered": {
+        "message": "Ya numerado",
+        "description": "Localized message for numberAlreadyNumbered"
+    },
+    "numberNoPending": {
+        "message": "No hay artefactos sin numerar",
+        "description": "Localized message for numberNoPending"
+    },
+    "numbering": {
+        "message": "Numerando",
+        "description": "Localized message for numbering"
+    },
+    "numberFinished": {
+        "message": "Numeración finalizada",
+        "description": "Localized message for numberFinished"
+    },
+    "skipBtn": {
+        "message": "Saltar",
+        "description": "Localized message for skipBtn"
+    },
+    "stopBtn": {
+        "message": "Detener",
+        "description": "Localized message for stopBtn"
+    },
+    "alertExtensionDisconnected": {
+        "message": "¡La extensión se desconectó!\n\nActualiza esta página (F5) y vuelve a intentarlo.",
+        "description": "Localized message for alertExtensionDisconnected"
+    },
+    "alertContextLost": {
+        "message": "Se perdió el contexto de la extensión. Es necesario actualizar.",
+        "description": "Localized message for alertContextLost"
+    },
+    "statusProcessingProgress": {
+        "message": "Procesando $CURRENT$/$TOTAL$",
+        "description": "Localized message for statusProcessingProgress",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "statusDownloadingProgress": {
+        "message": "Descargando $CURRENT$/$TOTAL$",
+        "description": "Localized message for statusDownloadingProgress",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "statusNumberingProgress": {
+        "message": "Numerando $CURRENT$/$TOTAL$",
+        "description": "Localized message for statusNumberingProgress",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "statusDeletingProgress": {
+        "message": "Eliminando $CURRENT$/$TOTAL$",
+        "description": "Localized message for statusDeletingProgress",
+        "placeholders": {
+            "current": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "statusCleaning": {
+        "message": "Limpiando...",
+        "description": "Localized message for statusCleaning"
+    },
+    "statusSelecting": {
+        "message": "Seleccionando...",
+        "description": "Localized message for statusSelecting"
+    },
+    "statusCoolingDown": {
+        "message": "Esperando...",
+        "description": "Localized message for statusCoolingDown"
+    },
+    "statusOpeningMenu": {
+        "message": "Abriendo menú...",
+        "description": "Localized message for statusOpeningMenu"
+    },
+    "statusFindingDownload": {
+        "message": "Buscando descarga...",
+        "description": "Localized message for statusFindingDownload"
+    },
+    "statusDownloading": {
+        "message": "Descargando...",
+        "description": "Localized message for statusDownloading"
+    },
+    "statusExportDocs": {
+        "message": "Exportando a Google Docs...",
+        "description": "Localized message for statusExportDocs"
+    },
+    "statusExportSheets": {
+        "message": "Exportando a Google Sheets...",
+        "description": "Localized message for statusExportSheets"
+    },
+    "statusDownloadingLargeFile": {
+        "message": "Descargando archivo grande...",
+        "description": "Localized message for statusDownloadingLargeFile"
+    },
+    "exportNotebookStatusTitle": {
+        "message": "Exportando cuaderno",
+        "description": "Localized message for exportNotebookStatusTitle"
+    },
+    "exportNotebookPreparing": {
+        "message": "Preparando conversación...",
+        "description": "Localized message for exportNotebookPreparing"
+    },
+    "exportNotebookSuccess": {
+        "message": "Cuaderno exportado como",
+        "description": "Localized message for exportNotebookSuccess"
+    },
+    "exportNotebookError": {
+        "message": "No se pudo exportar el cuaderno.",
+        "description": "Localized message for exportNotebookError"
+    },
+    "exportNotesStatusTitle": {
+        "message": "Exportando notas guardadas",
+        "description": "Localized message for exportNotesStatusTitle"
+    },
+    "exportNotesCollecting": {
+        "message": "Recopilando notas guardadas...",
+        "description": "Localized message for exportNotesCollecting"
+    },
+    "exportNotesSuccess": {
+        "message": "Notas guardadas exportadas como",
+        "description": "Localized message for exportNotesSuccess"
+    },
+    "exportNotesError": {
+        "message": "No se pudieron exportar las notas guardadas.",
+        "description": "Localized message for exportNotesError"
+    },
+    "exportNotesEmpty": {
+        "message": "No se pudo extraer ninguna nota guardada.",
+        "description": "Localized message for exportNotesEmpty"
+    },
+    "exportNotebookFallbackTitle": {
+        "message": "Cuaderno de NotebookLM",
+        "description": "Localized message for exportNotebookFallbackTitle"
+    },
+    "exportUntitledNote": {
+        "message": "Nota sin título",
+        "description": "Localized message for exportUntitledNote"
+    },
+    "exportNotebookUnavailable": {
+        "message": "El panel de conversación del cuaderno no está visible.",
+        "description": "Localized message for exportNotebookUnavailable"
+    },
+    "exportNotebookEmpty": {
+        "message": "No hay contenido visible del cuaderno para exportar.",
+        "description": "Localized message for exportNotebookEmpty"
+    },
+    "exportNotebookDocumentSubtitle": {
+        "message": "Exportación de la conversación del cuaderno",
+        "description": "Localized message for exportNotebookDocumentSubtitle"
+    },
+    "exportBriefingEyebrow": {
+        "message": "Briefing de NotebookLM",
+        "description": "Localized message for exportBriefingEyebrow"
+    },
+    "exportBriefingIntro": {
+        "message": "Fotografia del cuaderno visible en el momento de exportar. La pagina reutiliza las salidas de NotebookLM en lugar de reconstruir la investigacion fuera del cuaderno.",
+        "description": "Localized message for exportBriefingIntro"
+    },
+    "exportNotesDocumentSubtitle": {
+        "message": "Exportación de notas guardadas",
+        "description": "Localized message for exportNotesDocumentSubtitle"
+    },
+    "exportUntitledReport": {
+        "message": "Informe sin título",
+        "description": "Localized message for exportUntitledReport"
+    },
+    "exportUntitledArtifact": {
+        "message": "Artefacto sin titulo",
+        "description": "Localized message for exportUntitledArtifact"
+    },
+    "exportGeneratedAt": {
+        "message": "Exportado el",
+        "description": "Localized message for exportGeneratedAt"
+    },
+    "exportSummaryLabel": {
+        "message": "Resumen",
+        "description": "Localized message for exportSummaryLabel"
+    },
+    "exportNotebookBriefingSubtitle": {
+        "message": "Briefing del cuaderno",
+        "description": "Localized message for exportNotebookBriefingSubtitle"
+    },
+    "exportOpenNotebook": {
+        "message": "Abrir cuaderno en NotebookLM",
+        "description": "Localized message for exportOpenNotebook"
+    },
+    "exportSectionSources": {
+        "message": "Fuentes",
+        "description": "Localized message for exportSectionSources"
+    },
+    "exportSectionSourcesHint": {
+        "message": "Instantanea del panel de fuentes visible, incluyendo si cada fuente estaba activa cuando se exporto el briefing.",
+        "description": "Localized message for exportSectionSourcesHint"
+    },
+    "exportSectionArtifacts": {
+        "message": "Artefactos de Studio",
+        "description": "Localized message for exportSectionArtifacts"
+    },
+    "exportSectionArtifactsHint": {
+        "message": "Artefactos ya generados dentro de NotebookLM Studio, conservados como catalogo para no duplicar el flujo en otra parte.",
+        "description": "Localized message for exportSectionArtifactsHint"
+    },
+    "exportSectionNotes": {
+        "message": "Notas guardadas",
+        "description": "Localized message for exportSectionNotes"
+    },
+    "exportSectionNotesHint": {
+        "message": "Las notas guardadas funcionan como capa curada entre el chat exploratorio y los artefactos finales del briefing.",
+        "description": "Localized message for exportSectionNotesHint"
+    },
+    "exportSectionConversation": {
+        "message": "Conversacion",
+        "description": "Localized message for exportSectionConversation"
+    },
+    "exportSectionConversationHint": {
+        "message": "Transcripcion visible del chat capturada al exportar, preservando el intercambio de trabajo con NotebookLM.",
+        "description": "Localized message for exportSectionConversationHint"
+    },
+    "exportMetricSources": {
+        "message": "Fuentes visibles",
+        "description": "Localized message for exportMetricSources"
+    },
+    "exportMetricSourcesIncluded": {
+        "message": "Fuentes en uso",
+        "description": "Localized message for exportMetricSourcesIncluded"
+    },
+    "exportMetricArtifacts": {
+        "message": "Artefactos de Studio",
+        "description": "Localized message for exportMetricArtifacts"
+    },
+    "exportMetricNotes": {
+        "message": "Notas guardadas",
+        "description": "Localized message for exportMetricNotes"
+    },
+    "exportMetricQuestions": {
+        "message": "Preguntas",
+        "description": "Localized message for exportMetricQuestions"
+    },
+    "exportMetricAnswers": {
+        "message": "Respuestas",
+        "description": "Localized message for exportMetricAnswers"
+    },
+    "exportNoSources": {
+        "message": "No se detectaron fuentes visibles en el cuaderno.",
+        "description": "Localized message for exportNoSources"
+    },
+    "exportNoArtifacts": {
+        "message": "No se detectaron artefactos de Studio en la vista actual del cuaderno.",
+        "description": "Localized message for exportNoArtifacts"
+    },
+    "exportNoNotes": {
+        "message": "Ahora mismo no hay notas guardadas visibles en Studio.",
+        "description": "Localized message for exportNoNotes"
+    },
+    "exportSourceIncluded": {
+        "message": "Incluida",
+        "description": "Localized message for exportSourceIncluded"
+    },
+    "exportSourceExcluded": {
+        "message": "Excluida",
+        "description": "Localized message for exportSourceExcluded"
+    },
+    "exportArtifactOtherType": {
+        "message": "Otro",
+        "description": "Localized message for exportArtifactOtherType"
+    },
+    "exportSpeakerUser": {
+        "message": "Tú",
+        "description": "Localized message for exportSpeakerUser"
+    },
+    "exportSpeakerAssistant": {
+        "message": "NotebookLM",
+        "description": "Localized message for exportSpeakerAssistant"
+    },
+    "reviewPromptTitle": {
+        "message": "¿Te está ayudando NBLM Toolkit?",
+        "description": "Localized message for reviewPromptTitle"
+    },
+    "reviewPromptText": {
+        "message": "Si la extensión te ahorró tiempo, una valoración rápida en la tienda ayuda mucho.",
+        "description": "Localized message for reviewPromptText"
+    },
+    "reviewPromptClose": {
+        "message": "Cerrar",
+        "description": "Localized message for reviewPromptClose"
+    },
+    "reviewPromptRateLabel": {
+        "message": "Valorar extensión",
+        "description": "Localized message for reviewPromptRateLabel"
+    },
+    "reviewPromptStarAria": {
+        "message": "Valorar con $COUNT$ estrellas",
+        "description": "Localized message for reviewPromptStarAria",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "reviewPromptLater": {
+        "message": "Más tarde",
+        "description": "Localized message for reviewPromptLater"
+    },
+    "reviewPromptFeedback": {
+        "message": "Enviar feedback",
+        "description": "Localized message for reviewPromptFeedback"
+    },
+    "reviewPromptSuccessDownload": {
+        "message": "Descarga completada con éxito",
+        "description": "Localized message for reviewPromptSuccessDownload"
+    },
+    "reviewPromptSuccessMindmap": {
+        "message": "Mapa mental exportado correctamente",
+        "description": "Localized message for reviewPromptSuccessMindmap"
+    },
+    "reviewPromptSuccessNotebook": {
+        "message": "Cuaderno exportado correctamente",
+        "description": "Localized message for reviewPromptSuccessNotebook"
+    },
+    "reviewPromptSuccessNotes": {
+        "message": "Notas exportadas correctamente",
+        "description": "Localized message for reviewPromptSuccessNotes"
+    },
+    "reviewPromptSuccessGeneric": {
+        "message": "Acción completada con éxito",
+        "description": "Localized message for reviewPromptSuccessGeneric"
+    },
+    "numberUnexpectedNote": {
+        "message": "Se creó una nota inesperada. La numeración se detuvo.",
+        "description": "Localized message for numberUnexpectedNote"
+    },
+    "mindmapExportDefaultTitle": {
+        "message": "mapa-mental",
+        "description": "Localized message for mindmapExportDefaultTitle"
+    },
+    "mindmapExportMenuLabel": {
+        "message": "Exportar mapa mental",
+        "description": "Localized message for mindmapExportMenuLabel"
+    },
+    "mindmapExportBusy": {
+        "message": "Ya hay otra acción ejecutándose.",
+        "description": "Localized message for mindmapExportBusy"
+    },
+    "mindmapExportStatusTitle": {
+        "message": "Exportando mapa mental",
+        "description": "Localized message for mindmapExportStatusTitle"
+    },
+    "mindmapExportSuccess": {
+        "message": "Mapa mental exportado ($COUNT$ archivos)",
+        "description": "Localized message for mindmapExportSuccess",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "mindmapExportError": {
+        "message": "No se pudo exportar el mapa mental.",
+        "description": "Localized message for mindmapExportError"
+    },
+    "mindmapExportModalTitle": {
+        "message": "Exportar mapa mental",
+        "description": "Localized message for mindmapExportModalTitle"
+    },
+    "mindmapExportModalHint": {
+        "message": "Elige uno o varios formatos abiertos. La extensión abrirá el mapa, extraerá su estructura y descargará los archivos automáticamente.",
+        "description": "Localized message for mindmapExportModalHint"
+    },
+    "mindmapExportModalAction": {
+        "message": "Exportar seleccionados",
+        "description": "Localized message for mindmapExportModalAction"
+    },
+    "mindmapFormatJsonLabel": {
+        "message": "JSON",
+        "description": "Localized message for mindmapFormatJsonLabel"
+    },
+    "mindmapFormatJsonDescription": {
+        "message": "Árbol estructurado con metadatos y relaciones padre-hijo.",
+        "description": "Localized message for mindmapFormatJsonDescription"
+    },
+    "mindmapFormatMmLabel": {
+        "message": "FreeMind (.mm)",
+        "description": "Localized message for mindmapFormatMmLabel"
+    },
+    "mindmapFormatMmDescription": {
+        "message": "Formato abierto clásico para mapas mentales compatible con FreeMind y otros importadores.",
+        "description": "Localized message for mindmapFormatMmDescription"
+    },
+    "mindmapFormatOpmlLabel": {
+        "message": "OPML (.opml)",
+        "description": "Localized message for mindmapFormatOpmlLabel"
+    },
+    "mindmapFormatOpmlDescription": {
+        "message": "Formato abierto de esquemas para herramientas de notas y mapas mentales.",
+        "description": "Localized message for mindmapFormatOpmlDescription"
+    },
+    "mindmapFormatXmlLabel": {
+        "message": "XML genérico",
+        "description": "Localized message for mindmapFormatXmlLabel"
+    },
+    "mindmapFormatXmlDescription": {
+        "message": "Árbol XML simple que conserva títulos, niveles y relaciones.",
+        "description": "Localized message for mindmapFormatXmlDescription"
+    },
+    "mindmapFormatMarkdownLabel": {
+        "message": "Esquema Markdown",
+        "description": "Localized message for mindmapFormatMarkdownLabel"
+    },
+    "mindmapFormatMarkdownDescription": {
+        "message": "Lista jerárquica en texto plano ideal para flujos con Markdown y control de versiones.",
+        "description": "Localized message for mindmapFormatMarkdownDescription"
+    },
+    "mindmapExportPreparing": {
+        "message": "Abriendo artefacto...",
+        "description": "Localized message for mindmapExportPreparing"
+    },
+    "mindmapExportExtracting": {
+        "message": "Extrayendo estructura...",
+        "description": "Localized message for mindmapExportExtracting"
+    },
+    "mindmapExportDownloading": {
+        "message": "Descargando archivos...",
+        "description": "Localized message for mindmapExportDownloading"
+    },
+    "mindmapExportArtifactMissing": {
+        "message": "No se encontró el artefacto del mapa mental en la biblioteca.",
+        "description": "Localized message for mindmapExportArtifactMissing"
+    },
+    "mindmapExportNoSvg": {
+        "message": "No se pudo detectar un mapa mental visible de NotebookLM.",
+        "description": "Localized message for mindmapExportNoSvg"
+    },
+    "mindmapExportNoNodes": {
+        "message": "El SVG visible todavía no contiene nodos reconocibles del mapa mental.",
+        "description": "Localized message for mindmapExportNoNodes"
+    },
+    "mindmapExportDuplicateNode": {
+        "message": "La jerarquía extraída contiene nodos duplicados.",
+        "description": "Localized message for mindmapExportDuplicateNode"
+    },
+    "sourceNumberAll": {
+        "message": "Numerar fuentes",
+        "description": "Localized message for sourceNumberAll"
+    },
+    "sourceSortAll": {
+        "message": "Ordenar fuentes (temporal)",
+        "description": "Localized message for sourceSortAll"
+    },
+    "sourceDeleteAll": {
+        "message": "Borrar fuentes",
+        "description": "Localized message for sourceDeleteAll"
+    },
+    "sourceNoSources": {
+        "message": "No se encontraron fuentes.",
+        "description": "Localized message for sourceNoSources"
+    },
+    "sourceNameFilterLabel": {
+        "message": "Filtro por nombre",
+        "description": "Localized message for sourceNameFilterLabel"
+    },
+    "sourceNameFilterPlaceholder": {
+        "message": "Contiene texto...",
+        "description": "Localized message for sourceNameFilterPlaceholder"
+    },
+    "sourceTypeFilterLabel": {
+        "message": "Tipos de fuente",
+        "description": "Localized message for sourceTypeFilterLabel"
+    },
+    "sourceBooleanLabel": {
+        "message": "Filtros booleanos",
+        "description": "Localized message for sourceBooleanLabel"
+    },
+    "sourceOnlyChecked": {
+        "message": "Solo seleccionadas actualmente",
+        "description": "Localized message for sourceOnlyChecked"
+    },
+    "sourceExactMatch": {
+        "message": "Coincidencia exacta del nombre",
+        "description": "Localized message for sourceExactMatch"
+    },
+    "sourceIncludeNumbered": {
+        "message": "Incluir ya numeradas",
+        "description": "Localized message for sourceIncludeNumbered"
+    },
+    "sourcePreviewLabel": {
+        "message": "Fuentes que coinciden",
+        "description": "Localized message for sourcePreviewLabel"
+    },
+    "sourceCheckedChip": {
+        "message": "Seleccionada",
+        "description": "Localized message for sourceCheckedChip"
+    },
+    "sourceSortLabel": {
+        "message": "Ordenar numeración por",
+        "description": "Localized message for sourceSortLabel"
+    },
+    "sourceSortPanelLabel": {
+        "message": "Ordenar fuentes por",
+        "description": "Localized message for sourceSortPanelLabel"
+    },
+    "sourceSortPrimaryLabel": {
+        "message": "Criterio principal",
+        "description": "Localized message for sourceSortPrimaryLabel"
+    },
+    "sourceSortSecondaryLabel": {
+        "message": "Criterio secundario",
+        "description": "Localized message for sourceSortSecondaryLabel"
+    },
+    "sourceSortTertiaryLabel": {
+        "message": "Criterio terciario",
+        "description": "Localized message for sourceSortTertiaryLabel"
+    },
+    "sourceSortNone": {
+        "message": "No usar",
+        "description": "Localized message for sourceSortNone"
+    },
+    "sourceSortCurrent": {
+        "message": "Orden actual",
+        "description": "Localized message for sourceSortCurrent"
+    },
+    "sourceSortSeries": {
+        "message": "Serie 1,2,3",
+        "description": "Localized message for sourceSortSeries"
+    },
+    "sourceSortTitle": {
+        "message": "Nombre",
+        "description": "Localized message for sourceSortTitle"
+    },
+    "sourceSortType": {
+        "message": "Tipo",
+        "description": "Localized message for sourceSortType"
+    },
+    "sourceSortDate": {
+        "message": "Fecha (mas reciente primero)",
+        "description": "Localized message for sourceSortDate"
+    },
+    "sourceNumberStartLabel": {
+        "message": "Número inicial",
+        "description": "Localized message for sourceNumberStartLabel"
+    },
+    "sourceNumberStartHint": {
+        "message": "La numeración secuencial empezará en $COUNT$.",
+        "description": "Localized message for sourceNumberStartHint",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sourceNumberApplyBtn": {
+        "message": "Aplicar numeración",
+        "description": "Localized message for sourceNumberApplyBtn"
+    },
+    "sourceDeleteApplyBtn": {
+        "message": "Borrar seleccionadas",
+        "description": "Localized message for sourceDeleteApplyBtn"
+    },
+    "sourceSortApplyBtn": {
+        "message": "Aplicar orden",
+        "description": "Localized message for sourceSortApplyBtn"
+    },
+    "sourceSortPreviewLabel": {
+        "message": "Fuentes a reordenar",
+        "description": "Localized message for sourceSortPreviewLabel"
+    },
+    "sourceSortHint": {
+        "message": "Las fuentes seleccionadas que coinciden se moveran arriba en el orden mostrado. El resto quedara debajo.",
+        "description": "Localized message for sourceSortHint"
+    },
+    "sourceNumberFinished": {
+        "message": "Numeración de fuentes finalizada",
+        "description": "Localized message for sourceNumberFinished"
+    },
+    "sourceSortFinished": {
+        "message": "Orden de fuentes actualizada",
+        "description": "Localized message for sourceSortFinished"
+    },
+    "sourceDeleteFinished": {
+        "message": "Borrado de fuentes finalizado",
+        "description": "Localized message for sourceDeleteFinished"
+    },
+    "sourceDeleteConfirmMessage": {
+        "message": "Vas a borrar $COUNT$ fuentes seleccionadas.",
+        "description": "Localized message for sourceDeleteConfirmMessage",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "sourceDeleteConfirmWarning": {
+        "message": "Esta acción no se puede deshacer.",
+        "description": "Localized message for sourceDeleteConfirmWarning"
+    },
+    "sourceSortUnavailable": {
+        "message": "No se pudo reordenar la lista de fuentes.",
+        "description": "Localized message for sourceSortUnavailable"
+    },
+    "sourceDateUnknown": {
+        "message": "Sin fecha",
+        "description": "Localized message for sourceDateUnknown"
+    },
+    "sourceTypeVideo": {
+        "message": "Video",
+        "description": "Localized message for sourceTypeVideo"
+    },
+    "sourceTypeAudio": {
+        "message": "Audio",
+        "description": "Localized message for sourceTypeAudio"
+    },
+    "sourceTypeWeb": {
+        "message": "Web",
+        "description": "Localized message for sourceTypeWeb"
+    },
+    "sourceTypePdf": {
+        "message": "PDF",
+        "description": "Localized message for sourceTypePdf"
+    },
+    "sourceTypeMarkdown": {
+        "message": "Markdown",
+        "description": "Localized message for sourceTypeMarkdown"
+    },
+    "sourceTypeWord": {
+        "message": "Word",
+        "description": "Localized message for sourceTypeWord"
+    },
+    "sourceTypeSpreadsheet": {
+        "message": "Hoja de cálculo",
+        "description": "Localized message for sourceTypeSpreadsheet"
+    },
+    "sourceTypePresentation": {
+        "message": "Presentación",
+        "description": "Localized message for sourceTypePresentation"
+    },
+    "sourceTypeDocument": {
+        "message": "Documento",
+        "description": "Localized message for sourceTypeDocument"
+    },
+    "sourceTypeFile": {
+        "message": "Archivo",
+        "description": "Localized message for sourceTypeFile"
+    },
+    "supportCta": {
+        "message": "Invítame un café",
+        "description": "Localized message for supportCta"
+    },
+    "supportCtaShort": {
+        "message": "Apoyar",
+        "description": "Localized message for supportCtaShort"
+    },
+    "supportCardTitle": {
+        "message": "¿Te está ayudando la extensión?",
+        "description": "Localized message for supportCardTitle"
+    },
+    "supportCardText": {
+        "message": "Ayuda a mantener NBLM Toolkit for NotebookLM activo y a financiar nuevas mejoras sin interrumpir tu flujo.",
+        "description": "Localized message for supportCardText"
+    },
+    "supportOpenFallback": {
+        "message": "No se pudo abrir la página de apoyo.",
+        "description": "Localized message for supportOpenFallback"
+    },
+    "popupTitle": {
+        "message": "Accesos rápidos",
+        "description": "Localized message for popupTitle"
+    },
+    "popupHelpHint": {
+        "message": "Abre la guía completa, NotebookLM o la página de apoyo desde aquí. La ayuda ya incluye briefing, exportaciones y tips actualizados.",
+        "description": "Localized message for popupHelpHint"
+    },
+    "popupOpenHelp": {
+        "message": "Abrir ayuda",
+        "description": "Localized message for popupOpenHelp"
+    },
+    "popupOpenNotebook": {
+        "message": "Abrir NotebookLM",
+        "description": "Localized message for popupOpenNotebook"
+    },
+    "popupOpenSupport": {
+        "message": "Abrir Buy Me a Coffee",
+        "description": "Localized message for popupOpenSupport"
+    },
+    "helpTitle": {
+        "message": "Guía de uso, exportación y portal",
+        "description": "Localized message for helpTitle"
+    },
+    "helpSubtitle": {
+        "message": "Esta extensión automatiza descargas, exportaciones rápidas, briefings locales, mapas mentales y gestión de fuentes en NotebookLM. Aquí tienes las opciones nuevas, ejemplos de ruta y tips prácticos.",
+        "description": "Localized message for helpSubtitle"
+    },
+    "helpVersion": {
+        "message": "Versión $VERSION$",
+        "description": "Localized message for helpVersion",
+        "placeholders": {
+            "version": {
+                "content": "$1"
+            }
+        }
+    },
+    "helpOpenNotebook": {
+        "message": "Abrir NotebookLM",
+        "description": "Localized message for helpOpenNotebook"
+    },
+    "helpMockAddSources": {
+        "message": "Agregar fuentes",
+        "description": "Localized message for helpMockAddSources"
+    },
+    "helpMockSearchPlaceholder": {
+        "message": "Busca nuevas fuentes en la web",
+        "description": "Localized message for helpMockSearchPlaceholder"
+    },
+    "helpMockFastResearch": {
+        "message": "Investigación rápida",
+        "description": "Localized message for helpMockFastResearch"
+    },
+    "helpMockSelectAllSources": {
+        "message": "Seleccionar todas las fuentes",
+        "description": "Localized message for helpMockSelectAllSources"
+    },
+    "helpMockAudioOverview": {
+        "message": "Resumen de audio",
+        "description": "Localized message for helpMockAudioOverview"
+    },
+    "helpMockVideoOverview": {
+        "message": "Resumen de vídeo",
+        "description": "Localized message for helpMockVideoOverview"
+    },
+    "helpMockSlideDeck": {
+        "message": "Presentación",
+        "description": "Localized message for helpMockSlideDeck"
+    },
+    "helpMockMindMap": {
+        "message": "Mapa mental",
+        "description": "Localized message for helpMockMindMap"
+    },
+    "helpMockReports": {
+        "message": "Informes",
+        "description": "Localized message for helpMockReports"
+    },
+    "helpMockFlashcards": {
+        "message": "Tarjetas didácticas",
+        "description": "Localized message for helpMockFlashcards"
+    },
+    "helpMockQuiz": {
+        "message": "Cuestionario",
+        "description": "Localized message for helpMockQuiz"
+    },
+    "helpMockDataTable": {
+        "message": "Tabla de datos",
+        "description": "Localized message for helpMockDataTable"
+    },
+    "helpSectionVisual": {
+        "message": "Tour visual de la interfaz",
+        "description": "Localized message for helpSectionVisual"
+    },
+    "helpVisualIntro": {
+        "message": "La ayuda replica el lenguaje visual del proyecto para que sea más fácil reconocer dónde aparece cada función nueva dentro de NotebookLM.",
+        "description": "Localized message for helpVisualIntro"
+    },
+    "helpVisualPanelSourcesTitle": {
+        "message": "Panel Fuentes",
+        "description": "Localized message for helpVisualPanelSourcesTitle"
+    },
+    "helpVisualSourcesBody": {
+        "message": "En Fuentes aparecen las acciones para numerar, ordenar y borrar. Debajo verás el buscador y la lista visible con su selección actual.",
+        "description": "Localized message for helpVisualSourcesBody"
+    },
+    "helpVisualPanelStudioTitle": {
+        "message": "Panel Studio y biblioteca de artefactos",
+        "description": "Localized message for helpVisualPanelStudioTitle"
+    },
+    "helpVisualStudioBody": {
+        "message": "En Studio conviven los tipos de artefacto de NotebookLM y los botones añadidos por la extensión, como Descargar, Exportar, Briefing, Numerar, Eliminar, la exportación de mapas mentales y el enlace de apoyo a Buy Me a Coffee.",
+        "description": "Localized message for helpVisualStudioBody"
+    },
+    "helpSectionFlow": {
+        "message": "Ruta real de guardado paso a paso",
+        "description": "Localized message for helpSectionFlow"
+    },
+    "helpFlowLead": {
+        "message": "Este es el recorrido exacto que sigue un archivo cuando la extensión lo descarga o exporta.",
+        "description": "Localized message for helpFlowLead"
+    },
+    "helpFlowStep1Title": {
+        "message": "El navegador define la carpeta raíz",
+        "description": "Localized message for helpFlowStep1Title"
+    },
+    "helpFlowStep1Body": {
+        "message": "Chrome o Edge decide la carpeta principal de Descargas. Si quieres otro disco o una ruta diferente, ese cambio se hace en la configuración del navegador, no en la extensión.",
+        "description": "Localized message for helpFlowStep1Body"
+    },
+    "helpFlowStep2Title": {
+        "message": "Tú eliges una subcarpeta lógica",
+        "description": "Localized message for helpFlowStep2Title"
+    },
+    "helpFlowStep2Body": {
+        "message": "Cuando pulsas Descargar, escribes un nombre como NotebookLM, Cliente-2026 o cualquier otro. Ese nombre se usa como subcarpeta dentro de la ruta raíz.",
+        "description": "Localized message for helpFlowStep2Body"
+    },
+    "helpFlowStep3Title": {
+        "message": "La extensión ordena por tipo",
+        "description": "Localized message for helpFlowStep3Title"
+    },
+    "helpFlowStep3Body": {
+        "message": "Para que no se mezcle todo, la extensión crea carpetas internas por tipo de artefacto como Report, Presentation, Data Table o Mindmaps. Las tarjetas didácticas y los cuestionarios se omiten en la descarga por lote y en el portal briefing.",
+        "description": "Localized message for helpFlowStep3Body"
+    },
+    "helpFlowStep4Title": {
+        "message": "Se limpia el nombre final",
+        "description": "Localized message for helpFlowStep4Title"
+    },
+    "helpFlowStep4Body": {
+        "message": "El archivo se guarda con un nombre saneado para evitar caracteres conflictivos del sistema operativo. En los briefings, además se generan archivos como index.html, briefing-manifest.json y la carpeta Portal Assets.",
+        "description": "Localized message for helpFlowStep4Body"
+    },
+    "helpPathFormulaTitle": {
+        "message": "Fórmula visual de la ruta",
+        "description": "Localized message for helpPathFormulaTitle"
+    },
+    "helpPathFormulaBody": {
+        "message": "Piensa la ruta final como una suma de capas. La extensión controla la carpeta lógica, las subcarpetas internas y el portal; la carpeta raíz la define el navegador.",
+        "description": "Localized message for helpPathFormulaBody"
+    },
+    "helpSectionFeatureDetail": {
+        "message": "Funciones explicadas en detalle",
+        "description": "Localized message for helpSectionFeatureDetail"
+    },
+    "helpFeatureDetailIntro": {
+        "message": "Cada bloque de la extensión responde a una necesidad distinta. Aquí puedes ver qué hace, cuándo usarlo y qué resultado esperar en NotebookLM, incluyendo exportaciones rápidas y portal local.",
+        "description": "Localized message for helpFeatureDetailIntro"
+    },
+    "helpFeatureDownloadTitle": {
+        "message": "Descargar artefactos",
+        "description": "Localized message for helpFeatureDownloadTitle"
+    },
+    "helpFeatureDownloadBody": {
+        "message": "Permite elegir carpeta lógica, filtrar por prefijo y descargar en lote los artefactos visibles. La extensión detecta el tipo, reubica el archivo dentro de una subcarpeta ordenada y omite tarjetas didácticas y cuestionarios en este flujo.",
+        "description": "Localized message for helpFeatureDownloadBody"
+    },
+    "helpFeatureNumberTitle": {
+        "message": "Numerar artefactos",
+        "description": "Localized message for helpFeatureNumberTitle"
+    },
+    "helpFeatureNumberBody": {
+        "message": "Añade prefijos secuenciales a los artefactos para crear series ordenadas. Los elementos ya numerados se bloquean para evitar renumeraciones accidentales.",
+        "description": "Localized message for helpFeatureNumberBody"
+    },
+    "helpFeatureDeleteTitle": {
+        "message": "Eliminar artefactos",
+        "description": "Localized message for helpFeatureDeleteTitle"
+    },
+    "helpFeatureDeleteBody": {
+        "message": "Muestra una selección previa y una confirmación antes de borrar. Si filtras por prefijo, solo actúa sobre los artefactos que coinciden con ese criterio.",
+        "description": "Localized message for helpFeatureDeleteBody"
+    },
+    "helpFeatureSourceNumberTitle": {
+        "message": "Numerar fuentes",
+        "description": "Localized message for helpFeatureSourceNumberTitle"
+    },
+    "helpFeatureSourceNumberBody": {
+        "message": "Permite numerar fuentes con filtros por nombre, tipo, coincidencia exacta, selección actual y orden por serie, nombre, tipo u orden actual visible.",
+        "description": "Localized message for helpFeatureSourceNumberBody"
+    },
+    "helpFeatureSourceDeleteTitle": {
+        "message": "Borrar fuentes",
+        "description": "Localized message for helpFeatureSourceDeleteTitle"
+    },
+    "helpFeatureSourceDeleteBody": {
+        "message": "Aplica borrado por lote sobre las fuentes visibles que selecciones en el panel. Incluye confirmación antes de ejecutar la acción final.",
+        "description": "Localized message for helpFeatureSourceDeleteBody"
+    },
+    "helpFeatureMindmapDetailTitle": {
+        "message": "Exportar mapas mentales",
+        "description": "Localized message for helpFeatureMindmapDetailTitle"
+    },
+    "helpFeatureMindmapDetailBody": {
+        "message": "Añade una salida abierta para los mapas mentales de NotebookLM. Puedes descargar JSON, FreeMind, OPML, XML o Markdown desde el menú del artefacto, y el portal local abre la versión interactiva a pantalla completa.",
+        "description": "Localized message for helpFeatureMindmapDetailBody"
+    },
+    "helpSectionExpectations": {
+        "message": "Qué esperar al usarla",
+        "description": "Localized message for helpSectionExpectations"
+    },
+    "helpExpectationsLead": {
+        "message": "Estas son las reglas prácticas que conviene tener claras para que el comportamiento no sorprenda durante una automatización o al generar un portal.",
+        "description": "Localized message for helpExpectationsLead"
+    },
+    "helpExpectation1Title": {
+        "message": "No abre selector de carpeta en cada archivo",
+        "description": "Localized message for helpExpectation1Title"
+    },
+    "helpExpectation1Body": {
+        "message": "Las descargas se hacen con la API local del navegador y usan la carpeta base de Descargas ya configurada. Eso hace el flujo mucho más rápido en lotes.",
+        "description": "Localized message for helpExpectation1Body"
+    },
+    "helpExpectation2Title": {
+        "message": "Trabaja sobre lo que NotebookLM tiene visible",
+        "description": "Localized message for helpExpectation2Title"
+    },
+    "helpExpectation2Body": {
+        "message": "Numeración, borrado y edición dependen del DOM que NotebookLM esté mostrando en ese momento. Si la vista cambia, el lote puede reaccionar distinto.",
+        "description": "Localized message for helpExpectation2Body"
+    },
+    "helpExpectation3Title": {
+        "message": "Los nombres pueden tardar un instante en refrescar",
+        "description": "Localized message for helpExpectation3Title"
+    },
+    "helpExpectation3Body": {
+        "message": "Algunas acciones de renombrado se guardan primero en la interfaz y luego se reflejan visualmente. La extensión espera esa actualización antes de seguir con la serie.",
+        "description": "Localized message for helpExpectation3Body"
+    },
+    "helpSectionDownloads": {
+        "message": "Cómo funciona la ruta de descargas",
+        "description": "Localized message for helpSectionDownloads"
+    },
+    "helpDownloadsLead": {
+        "message": "La extensión no elige una ruta absoluta arbitraria. Siempre guarda dentro de la carpeta de descargas configurada en tu navegador.",
+        "description": "Localized message for helpDownloadsLead"
+    },
+    "helpDownloadsRootTitle": {
+        "message": "Ruta base real",
+        "description": "Localized message for helpDownloadsRootTitle"
+    },
+    "helpDownloadsRootBody": {
+        "message": "La ruta base es la carpeta de descargas de Chrome o Edge. Si quieres cambiar de disco o carpeta principal, debes cambiar esa ubicación en la configuración del navegador.",
+        "description": "Localized message for helpDownloadsRootBody"
+    },
+    "helpDownloadsFolderTitle": {
+        "message": "Carpeta que escribes en Descargar",
+        "description": "Localized message for helpDownloadsFolderTitle"
+    },
+    "helpDownloadsFolderBody": {
+        "message": "El nombre que introduces al descargar es una subcarpeta dentro de esa ruta base. Luego la extensión añade el tipo de artefacto para mantener los archivos organizados.",
+        "description": "Localized message for helpDownloadsFolderBody"
+    },
+    "helpDownloadsMindmapTitle": {
+        "message": "Exportación de mapas mentales",
+        "description": "Localized message for helpDownloadsMindmapTitle"
+    },
+    "helpDownloadsMindmapBody": {
+        "message": "Los mapas mentales se exportan automáticamente dentro de NotebookLM/Mindmaps y cada mapa crea su propia carpeta con los formatos abiertos seleccionados.",
+        "description": "Localized message for helpDownloadsMindmapBody"
+    },
+    "helpArtifactExampleLabel": {
+        "message": "Ejemplo de artefacto descargado",
+        "description": "Localized message for helpArtifactExampleLabel"
+    },
+    "helpMindmapExampleLabel": {
+        "message": "Ejemplo de mapa mental exportado",
+        "description": "Localized message for helpMindmapExampleLabel"
+    },
+    "helpSectionFeatures": {
+        "message": "Qué hace la extensión",
+        "description": "Localized message for helpSectionFeatures"
+    },
+    "helpFeatureArtifactsTitle": {
+        "message": "Artefactos",
+        "description": "Localized message for helpFeatureArtifactsTitle"
+    },
+    "helpFeatureArtifactsBody": {
+        "message": "Permite descargar, numerar y borrar artefactos como quizzes, reports, flashcards, data tables y otros elementos compatibles de NotebookLM.",
+        "description": "Localized message for helpFeatureArtifactsBody"
+    },
+    "helpFeatureSourcesTitle": {
+        "message": "Fuentes",
+        "description": "Localized message for helpFeatureSourcesTitle"
+    },
+    "helpFeatureSourcesBody": {
+        "message": "Permite numerar, reordenar temporalmente y borrar fuentes con filtros por nombre, tipo y selección actual. La numeración sí puede dejar una secuencia persistente en los nombres; el orden visual no se conserva tras recargar.",
+        "description": "Localized message for helpFeatureSourcesBody"
+    },
+    "helpFeatureMindmapsTitle": {
+        "message": "Mapas mentales",
+        "description": "Localized message for helpFeatureMindmapsTitle"
+    },
+    "helpFeatureMindmapsBody": {
+        "message": "Añade exportación a formatos abiertos como JSON, FreeMind, OPML, XML y Markdown directamente desde el menú del artefacto.",
+        "description": "Localized message for helpFeatureMindmapsBody"
+    },
+    "helpSectionBrowser": {
+        "message": "Qué debes configurar en el navegador",
+        "description": "Localized message for helpSectionBrowser"
+    },
+    "helpBrowserBody": {
+        "message": "Hay dos ajustes del navegador que afectan directamente a estos flujos: la carpeta base de Descargas y el permiso de pop-ups o redirecciones cuando NotebookLM necesita abrir una pestaña auxiliar.",
+        "description": "Localized message for helpBrowserBody"
+    },
+    "helpSectionTips": {
+        "message": "Consejos y solución rápida",
+        "description": "Localized message for helpSectionTips"
+    },
+    "helpTip1": {
+        "message": "Después de actualizar la extensión, recarga NotebookLM para que el content script nuevo se inyecte correctamente.",
+        "description": "Localized message for helpTip1"
+    },
+    "helpTip2": {
+        "message": "Si una acción automatizada parece detenida, evita hacer clic en la interfaz hasta que termine el lote.",
+        "description": "Localized message for helpTip2"
+    },
+    "helpTip3": {
+        "message": "Si una descarga no aparece donde esperas, revisa primero la carpeta de descargas configurada en tu navegador.",
+        "description": "Localized message for helpTip3"
+    },
+    "helpTip4": {
+        "message": "La numeración y el borrado de fuentes actúan sobre elementos visibles de NotebookLM; si cambias la vista o el DOM, puede variar el comportamiento.",
+        "description": "Localized message for helpTip4"
+    },
+    "helpSectionPrivacy": {
+        "message": "Privacidad",
+        "description": "Localized message for helpSectionPrivacy"
+    },
+    "helpPrivacyBody": {
+        "message": "La extensión trabaja sobre la página de NotebookLM en tu navegador y usa la API de descargas local. No envía tus datos o archivos a un servidor propio de la extensión.",
+        "description": "Localized message for helpPrivacyBody"
+    },
+    "helpSectionSupport": {
+        "message": "Apoyo al proyecto",
+        "description": "Localized message for helpSectionSupport"
+    },
+    "helpSupportBody": {
+        "message": "Si la extensión te ahorra tiempo, puedes apoyar su mantenimiento desde Buy Me a Coffee. Tras acciones exitosas también puede aparecer el recordatorio para valorar la extensión.",
+        "description": "Localized message for helpSupportBody"
+    },
+    "artifactExportOpenFailed": {
+        "message": "No se pudo abrir el visor del artefacto.",
+        "description": "Localized message for artifactExportOpenFailed"
+    },
+    "briefingOpenAsset": {
+        "message": "Abrir archivo",
+        "description": "Localized message for briefingOpenAsset"
+    },
+    "mindmapExportArtifactOpenFailed": {
+        "message": "No se pudo abrir el mapa mental.",
+        "description": "Localized message for mindmapExportArtifactOpenFailed"
+    },
+    "helpMockSourcesPanel": {
+        "message": "Fuentes",
+        "description": "Localized message for helpMockSourcesPanel"
+    },
+    "helpMockStudioPanel": {
+        "message": "Studio",
+        "description": "Localized message for helpMockStudioPanel"
+    },
+    "helpFeatureExportTitle": {
+        "message": "Exportar cuaderno o notas",
+        "description": "Localized message for helpFeatureExportTitle"
+    },
+    "helpFeatureExportBody": {
+        "message": "Genera una exportación del cuaderno visible o de las notas guardadas en formatos de documento, manteniendo resumen, conversación y estructura útil para reutilizar el contenido fuera de NotebookLM.",
+        "description": "Localized message for helpFeatureExportBody"
+    },
+    "helpFeatureArtifactExportTitle": {
+        "message": "Exportación rápida del artefacto abierto",
+        "description": "Localized message for helpFeatureArtifactExportTitle"
+    },
+    "helpFeatureArtifactExportBody": {
+        "message": "Cuando un artefacto compatible está abierto, la extensión ofrece salidas directas como PDF, DOC, XLS o CSV según el tipo. Es la vía más rápida para sacar una pieza concreta sin montar un briefing completo.",
+        "description": "Localized message for helpFeatureArtifactExportBody"
+    },
+    "helpFeatureBriefingTitle": {
+        "message": "Briefing y portal local",
+        "description": "Localized message for helpFeatureBriefingTitle"
+    },
+    "helpFeatureBriefingBody": {
+        "message": "Crea un portal independiente con index.html, manifiesto, assets locales y opción de ZIP. Sirve para navegar resumen, fuentes, artefactos y notas en una sola página fuera de NotebookLM.",
+        "description": "Localized message for helpFeatureBriefingBody"
+    },
+    "helpFeatureSourceSortTitle": {
+        "message": "Orden temporal de fuentes",
+        "description": "Localized message for helpFeatureSourceSortTitle"
+    },
+    "helpFeatureSourceSortBody": {
+        "message": "Permite reordenar visualmente las fuentes durante la sesión actual para revisar o preparar el panel. Ese orden no queda guardado en NotebookLM después de recargar la página.",
+        "description": "Localized message for helpFeatureSourceSortBody"
+    },
+    "helpExpectation4Title": {
+        "message": "El portal local se abre en otra pestaña",
+        "description": "Localized message for helpExpectation4Title"
+    },
+    "helpExpectation4Body": {
+        "message": "Los archivos del briefing y algunas vistas exportadas se abren como páginas locales completas. Eso evita iframes incómodos y reduce bloqueos típicos de seguridad con rutas file://.",
+        "description": "Localized message for helpExpectation4Body"
+    },
+    "helpPortalExampleLabel": {
+        "message": "Ejemplo de portal briefing",
+        "description": "Localized message for helpPortalExampleLabel"
+    },
+    "helpTip5": {
+        "message": "Las tarjetas didácticas y los cuestionarios se excluyen del botón Descargar y del portal briefing para evitar capturas incompletas o poco útiles.",
+        "description": "Localized message for helpTip5"
+    },
+    "helpTip6": {
+        "message": "Si el portal muestra ZIP o apertura en progreso, espera a que termine el empaquetado; en portales grandes puede tardar un poco más.",
+        "description": "Localized message for helpTip6"
+    },
+    "helpTip7": {
+        "message": "Si ves avisos del navegador sobre file://, abre el archivo en una pestaña completa desde el botón del portal en vez de intentar incrustarlo dentro de otra vista.",
+        "description": "Localized message for helpTip7"
+    },
+    "languageSelectorLabel": {
+        "message": "Idioma de la extensión",
+        "description": "Localized message for languageSelectorLabel"
+    },
+    "languageAutoOption": {
+        "message": "Seguir idioma del navegador",
+        "description": "Localized message for languageAutoOption"
+    },
+    "languageSelectorHint": {
+        "message": "Este ajuste cambia la interfaz de la extensión. Si NotebookLM ya está abierto, recarga la pestaña para ver el cambio completo.",
+        "description": "Localized message for languageSelectorHint"
+    },
+    "languageRefreshHint": {
+        "message": "Recarga la pestaña de NotebookLM para actualizar los controles ya visibles.",
+        "description": "Localized message for languageRefreshHint"
+    },
+    "briefingStatusSourceDossier": {
+        "message": "Preparando dossier de fuentes...",
+        "description": "Localized message for briefingStatusSourceDossier"
+    },
+    "briefingStatusMindmapsFromJson": {
+        "message": "Construyendo mapas mentales desde el JSON descargado...",
+        "description": "Localized message for briefingStatusMindmapsFromJson"
+    },
+    "artifactDownloadNoArtifacts": {
+        "message": "No hay artefactos descargables. Las tarjetas didácticas y los cuestionarios se omiten.",
+        "description": "Localized message for artifactDownloadNoArtifacts"
+    },
+    "sourceDossierTitle": {
+        "message": "Dossier de fuentes",
+        "description": "Localized message for sourceDossierTitle"
+    },
+    "sourceDossierIntro": {
+        "message": "Exportación ordenada de las fuentes visibles de NotebookLM, con estado, tipo, pistas de fecha y cada URL directa que la página expuso al momento de exportar.",
+        "description": "Localized message for sourceDossierIntro"
+    },
+    "sourceDossierDirectLinks": {
+        "message": "Enlaces directos",
+        "description": "Localized message for sourceDossierDirectLinks"
+    },
+    "sourceDossierDetectedLinks": {
+        "message": "Enlaces detectados",
+        "description": "Localized message for sourceDossierDetectedLinks"
+    },
+    "sourceDossierWithoutDirectUrl": {
+        "message": "Sin URL directa",
+        "description": "Localized message for sourceDossierWithoutDirectUrl"
+    },
+    "sourceDossierNoLinks": {
+        "message": "La vista actual de NotebookLM no expuso enlaces directos de las fuentes.",
+        "description": "Localized message for sourceDossierNoLinks"
+    },
+    "sourceDossierListHint": {
+        "message": "Inventario legible de fuentes con título, tipo, estado, pistas de fecha y host de origen.",
+        "description": "Localized message for sourceDossierListHint"
+    },
+    "sourceDossierLinksHint": {
+        "message": "Cuando NotebookLM expone una URL de fuente, se lista aquí para poder abrirla de nuevo fuera del cuaderno.",
+        "description": "Localized message for sourceDossierLinksHint"
+    },
+    "sourceDossierSubtitle": {
+        "message": "Dossier de fuentes de NotebookLM",
+        "description": "Localized message for sourceDossierSubtitle"
+    },
+    "sourceDossierOpenSourceLink": {
+        "message": "Abrir enlace de la fuente",
+        "description": "Localized message for sourceDossierOpenSourceLink"
+    },
+    "sourceDossierNoDirectUrlCard": {
+        "message": "No se detectó una URL directa en la tarjeta visible de la fuente de NotebookLM.",
+        "description": "Localized message for sourceDossierNoDirectUrlCard"
+    },
+    "briefingZipLauncherTitle": {
+        "message": "Preparando descarga ZIP",
+        "description": "Localized message for briefingZipLauncherTitle"
+    },
+    "briefingZipLauncherIntro": {
+        "message": "Esta página auxiliar abrirá el portal local e iniciará automáticamente el empaquetado ZIP.",
+        "description": "Localized message for briefingZipLauncherIntro"
+    },
+    "briefingZipLauncherFallback": {
+        "message": "Si no ocurre nada, usa este enlace.",
+        "description": "Localized message for briefingZipLauncherFallback"
+    },
+    "briefingZipLauncherOpenLink": {
+        "message": "Abrir flujo ZIP del portal",
+        "description": "Localized message for briefingZipLauncherOpenLink"
+    },
+    "briefingResultZipHint": {
+        "message": "Abre el portal para navegarlo. Usa ZIP para empaquetar el briefing local en un solo archivo descargable.",
+        "description": "Localized message for briefingResultZipHint"
+    },
+    "briefingResultZipHelperLabel": {
+        "message": "Lanzador ZIP",
+        "description": "Localized message for briefingResultZipHelperLabel"
+    },
+    "briefingResultZipHelperMissing": {
+        "message": "El archivo auxiliar ZIP no está disponible.",
+        "description": "Localized message for briefingResultZipHelperMissing"
+    },
+    "briefingResultZipOpenError": {
+        "message": "No se pudo abrir el flujo ZIP.",
+        "description": "Localized message for briefingResultZipOpenError"
+    },
+    "briefingPortalEyebrow": {
+        "message": "Portal briefing de NotebookLM",
+        "description": "Localized message for briefingPortalEyebrow"
+    },
+    "briefingPortalIntro": {
+        "message": "Portal multimedia local construido a partir de exportaciones de NotebookLM y artefactos descargados. Abre esta página desde la carpeta del briefing para explorar todo en un solo lugar.",
+        "description": "Localized message for briefingPortalIntro"
+    },
+    "briefingPortalCreatedAt": {
+        "message": "Creado $VALUE$",
+        "description": "Localized message for briefingPortalCreatedAt",
+        "placeholders": {
+            "value": {
+                "content": "$1"
+            }
+        }
+    },
+    "briefingPortalDownloadZip": {
+        "message": "Descargar ZIP",
+        "description": "Localized message for briefingPortalDownloadZip"
+    },
+    "briefingPortalOpenSourceDossier": {
+        "message": "Abrir dossier de fuentes",
+        "description": "Localized message for briefingPortalOpenSourceDossier"
+    },
+    "briefingPortalOpenManifest": {
+        "message": "Abrir manifiesto",
+        "description": "Localized message for briefingPortalOpenManifest"
+    },
+    "briefingPortalStatDownloadedAssets": {
+        "message": "Recursos descargados",
+        "description": "Localized message for briefingPortalStatDownloadedAssets"
+    },
+    "briefingPortalStatPortalViews": {
+        "message": "Vistas del portal",
+        "description": "Localized message for briefingPortalStatPortalViews"
+    },
+    "briefingPortalStatInteractiveMindmaps": {
+        "message": "Mapas mentales interactivos",
+        "description": "Localized message for briefingPortalStatInteractiveMindmaps"
+    },
+    "briefingPortalStatActiveSources": {
+        "message": "Fuentes activas",
+        "description": "Localized message for briefingPortalStatActiveSources"
+    },
+    "briefingPortalStatLinkedSources": {
+        "message": "Fuentes con enlace",
+        "description": "Localized message for briefingPortalStatLinkedSources"
+    },
+    "briefingPortalSearchLabel": {
+        "message": "Buscar en el portal",
+        "description": "Localized message for briefingPortalSearchLabel"
+    },
+    "briefingPortalSearchPlaceholder": {
+        "message": "Filtrar por título, tipo, host o archivo",
+        "description": "Localized message for briefingPortalSearchPlaceholder"
+    },
+    "briefingPortalFilterAll": {
+        "message": "Todo",
+        "description": "Localized message for briefingPortalFilterAll"
+    },
+    "briefingPortalFilterMindmaps": {
+        "message": "Mapas mentales",
+        "description": "Localized message for briefingPortalFilterMindmaps"
+    },
+    "briefingPortalFilterCore": {
+        "message": "Vistas base",
+        "description": "Localized message for briefingPortalFilterCore"
+    },
+    "briefingPortalFilterMedia": {
+        "message": "Media",
+        "description": "Localized message for briefingPortalFilterMedia"
+    },
+    "briefingPortalFilterLibrary": {
+        "message": "Biblioteca",
+        "description": "Localized message for briefingPortalFilterLibrary"
+    },
+    "briefingPortalSourceCatalogIntro": {
+        "message": "Exportación limpia en HTML, DOC y PDF de las fuentes visibles y sus URLs directas cuando NotebookLM las expuso.",
+        "description": "Localized message for briefingPortalSourceCatalogIntro"
+    },
+    "briefingPortalMindmapsIntro": {
+        "message": "Cada mapa mental incluye una vista SVG, un explorador interactivo local y los datos estructurados.",
+        "description": "Localized message for briefingPortalMindmapsIntro"
+    },
+    "briefingPortalNoMindmapsMatch": {
+        "message": "No hay mapas mentales que coincidan con el filtro actual.",
+        "description": "Localized message for briefingPortalNoMindmapsMatch"
+    },
+    "briefingPortalCoreTitle": {
+        "message": "Briefings base",
+        "description": "Localized message for briefingPortalCoreTitle"
+    },
+    "briefingPortalCoreIntro": {
+        "message": "Estas páginas se generan directamente desde la conversación del cuaderno y las notas guardadas.",
+        "description": "Localized message for briefingPortalCoreIntro"
+    },
+    "briefingPortalNoCoreViewsMatch": {
+        "message": "No hay vistas base que coincidan con el filtro actual.",
+        "description": "Localized message for briefingPortalNoCoreViewsMatch"
+    },
+    "briefingPortalMediaTitle": {
+        "message": "Multimedia y archivos enriquecidos",
+        "description": "Localized message for briefingPortalMediaTitle"
+    },
+    "briefingPortalMediaIntro": {
+        "message": "Audio, video, PDF y exportaciones HTML que pueden consumirse directamente desde el portal.",
+        "description": "Localized message for briefingPortalMediaIntro"
+    },
+    "briefingPortalNoEmbeddableAssets": {
+        "message": "No se descargaron recursos incrustables para este portal.",
+        "description": "Localized message for briefingPortalNoEmbeddableAssets"
+    },
+    "briefingPortalNoMediaMatch": {
+        "message": "No hay recursos multimedia que coincidan con el filtro actual.",
+        "description": "Localized message for briefingPortalNoMediaMatch"
+    },
+    "briefingPortalLibraryTitle": {
+        "message": "Biblioteca de recursos",
+        "description": "Localized message for briefingPortalLibraryTitle"
+    },
+    "briefingPortalLibraryIntro": {
+        "message": "Archivos que forman parte de la carpeta del briefing pero deben abrirse en su aplicación nativa o en otra pestaña del navegador.",
+        "description": "Localized message for briefingPortalLibraryIntro"
+    },
+    "briefingPortalNoLibraryFiles": {
+        "message": "No se recopilaron archivos extra de biblioteca.",
+        "description": "Localized message for briefingPortalNoLibraryFiles"
+    },
+    "briefingPortalNoLibraryMatch": {
+        "message": "No hay archivos de biblioteca que coincidan con el filtro actual.",
+        "description": "Localized message for briefingPortalNoLibraryMatch"
+    },
+    "briefingPortalSourcesIntro": {
+        "message": "Instantánea de las fuentes del cuaderno en el momento en que se generó el portal local.",
+        "description": "Localized message for briefingPortalSourcesIntro"
+    },
+    "briefingPortalNoSourcesMatch": {
+        "message": "No hay fuentes que coincidan con el filtro actual.",
+        "description": "Localized message for briefingPortalNoSourcesMatch"
+    },
+    "briefingPortalUnavailableTitle": {
+        "message": "Artefactos no capturados localmente",
+        "description": "Localized message for briefingPortalUnavailableTitle"
+    },
+    "briefingPortalUnavailableIntro": {
+        "message": "Estos artefactos solo expusieron acciones externas de exportación o no pudieron guardarse como archivos locales durante la generación del portal.",
+        "description": "Localized message for briefingPortalUnavailableIntro"
+    },
+    "briefingPortalViewerAria": {
+        "message": "Visor del portal",
+        "description": "Localized message for briefingPortalViewerAria"
+    },
+    "commonClose": {
+        "message": "Cerrar",
+        "description": "Localized message for commonClose"
+    },
+    "briefingPortalOpenLocalView": {
+        "message": "Abrir esta vista local en una pestaña aparte.",
+        "description": "Localized message for briefingPortalOpenLocalView"
+    },
+    "briefingPortalOpenSource": {
+        "message": "Abrir fuente",
+        "description": "Localized message for briefingPortalOpenSource"
+    },
+    "briefingPortalNoDirectUrl": {
+        "message": "Sin URL directa detectada",
+        "description": "Localized message for briefingPortalNoDirectUrl"
+    },
+    "briefingPortalInteractiveMindmap": {
+        "message": "Mapa mental interactivo",
+        "description": "Localized message for briefingPortalInteractiveMindmap"
+    },
+    "briefingPortalOpenInteractive": {
+        "message": "Abrir mapa interactivo",
+        "description": "Localized message for briefingPortalOpenInteractive"
+    },
+    "briefingPortalOpenPreview": {
+        "message": "Abrir imagen de referencia",
+        "description": "Localized message for briefingPortalOpenPreview"
+    },
+    "briefingPortalMindmapPreview": {
+        "message": "Vista previa del mapa mental",
+        "description": "Localized message for briefingPortalMindmapPreview"
+    },
+    "briefingPortalMindmapOpenFullTab": {
+        "message": "Abrir el mapa interactivo en una pestaña a pantalla completa.",
+        "description": "Localized message for briefingPortalMindmapOpenFullTab"
+    },
+    "briefingPortalMindmapNodes": {
+        "message": "nodos",
+        "description": "Localized message for briefingPortalMindmapNodes"
+    },
+    "briefingPortalMindmapHint": {
+        "message": "Usa la vista previa como referencia y abre la versión interactiva cuando quieras explorar ramas al estilo NotebookLM.",
+        "description": "Localized message for briefingPortalMindmapHint"
+    },
+    "briefingPortalOpenData": {
+        "message": "Abrir datos",
+        "description": "Localized message for briefingPortalOpenData"
+    },
+    "briefingPortalOpenLocalFileSeparateTab": {
+        "message": "Abrir este archivo local en una pestaña aparte para evitar las restricciones del navegador con file://.",
+        "description": "Localized message for briefingPortalOpenLocalFileSeparateTab"
+    },
+    "briefingPortalZipPreparing": {
+        "message": "Preparando ZIP...",
+        "description": "Localized message for briefingPortalZipPreparing"
+    },
+    "briefingPortalZipScanning": {
+        "message": "Reuniendo archivos del portal...",
+        "description": "Localized message for briefingPortalZipScanning"
+    },
+    "briefingPortalZipPacking": {
+        "message": "Empaquetando ZIP...",
+        "description": "Localized message for briefingPortalZipPacking"
+    },
+    "briefingPortalZipReady": {
+        "message": "ZIP listo. El navegador debería iniciar la descarga ahora.",
+        "description": "Localized message for briefingPortalZipReady"
+    },
+    "briefingPortalZipPartial": {
+        "message": "ZIP creado con algunos archivos omitidos por restricciones de seguridad del navegador.",
+        "description": "Localized message for briefingPortalZipPartial"
+    },
+    "briefingPortalZipFailed": {
+        "message": "No se pudo crear el ZIP desde los archivos locales del portal.",
+        "description": "Localized message for briefingPortalZipFailed"
+    },
+    "briefingPortalZipAddingFile": {
+        "message": "Agregando archivo",
+        "description": "Localized message for briefingPortalZipAddingFile"
+    },
+    "briefingMindmapPreparingInteractive": {
+        "message": "Preparando mapa mental interactivo: $TITLE$",
+        "description": "Localized message for briefingMindmapPreparingInteractive",
+        "placeholders": {
+            "title": {
+                "content": "$1"
+            }
+        }
+    },
+    "briefingMindmapDownloadingPreview": {
+        "message": "Descargando vista previa de NotebookLM...",
+        "description": "Localized message for briefingMindmapDownloadingPreview"
+    },
+    "briefingArtifactCapturingLocalCopy": {
+        "message": "Capturando copia local: $TITLE$",
+        "description": "Localized message for briefingArtifactCapturingLocalCopy",
+        "placeholders": {
+            "title": {
+                "content": "$1"
+            }
+        }
+    },
+    "popupBlockerNoticeTitle": {
+        "message": "Permite pop-ups para NotebookLM",
+        "description": "Localized message for popupBlockerNoticeTitle"
+    },
+    "popupBlockerNoticeBody": {
+        "message": "Si ves un aviso como \"Pop-ups bloqueados\", permite ventanas emergentes y redirecciones para https://notebooklm.google.com y vuelve a intentarlo. Algunas acciones abren pestañas auxiliares y un bloqueo del navegador puede parecer un fallo de la extensión aunque no lo sea.",
+        "description": "Localized message for popupBlockerNoticeBody"
+    },
+    "helpBrowserPopupsTitle": {
+        "message": "Permitir pop-ups para NotebookLM",
+        "description": "Localized message for helpBrowserPopupsTitle"
+    },
+    "helpBrowserPopupsBody": {
+        "message": "Algunas acciones de exportación, briefing y mapas mentales necesitan abrir una pestaña auxiliar para terminar el proceso. Si Chrome o Edge la bloquea, puede parecer que la extensión ha fallado aunque en realidad sea un permiso pendiente del navegador.",
+        "description": "Localized message for helpBrowserPopupsBody"
+    },
+    "helpBrowserPopupsStep1": {
+        "message": "Si aparece el aviso \"Pop-ups bloqueados\", haz clic en el icono del navegador en la barra de direcciones.",
+        "description": "Localized message for helpBrowserPopupsStep1"
+    },
+    "helpBrowserPopupsStep2": {
+        "message": "Permite ventanas emergentes y redirecciones para https://notebooklm.google.com.",
+        "description": "Localized message for helpBrowserPopupsStep2"
+    },
+    "helpBrowserPopupsStep3": {
+        "message": "Lanza la acción otra vez desde NotebookLM; normalmente solo hace falta permitirlo una vez.",
+        "description": "Localized message for helpBrowserPopupsStep3"
+    },
+    "sourceSortDisabled": {
+        "message": "Ordenar fuentes se ha desactivado porque NotebookLM no conserva ese orden al recargar. Usa Numerar fuentes para aplicar una secuencia duradera.",
+        "description": "Localized message for sourceSortDisabled"
+    },
+    "sourceSortTemporaryNotice": {
+        "message": "El orden de fuentes es solo temporal en esta sesión. NotebookLM recupera el orden original al recargar.",
+        "description": "Localized message for sourceSortTemporaryNotice"
+    }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBLM Toolkit for NotebookLM</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="locale-utils.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main class="popup-shell">
+    <section class="popup-card">
+      <div class="popup-topbar">
+        <div class="popup-badge" data-i18n="extName"></div>
+        <div id="popup-version" class="popup-version"></div>
+      </div>
+
+      <h1 data-i18n="popupTitle"></h1>
+      <p class="popup-copy" data-i18n="popupHelpHint"></p>
+
+      <div class="popup-locale">
+        <label class="popup-locale__label" for="popup-language-select" data-i18n="languageSelectorLabel"></label>
+        <select id="popup-language-select" class="popup-locale__select"></select>
+      </div>
+
+      <div class="popup-actions">
+        <button id="popup-open-help" class="popup-action popup-action-green" type="button">
+          <span class="popup-action-icon">H</span>
+          <span class="popup-action-label" data-i18n="popupOpenHelp"></span>
+          <span class="popup-action-arrow" aria-hidden="true"></span>
+        </button>
+
+        <button id="popup-open-notebook" class="popup-action popup-action-blue" type="button">
+          <span class="popup-action-icon">N</span>
+          <span class="popup-action-label" data-i18n="popupOpenNotebook"></span>
+          <span class="popup-action-arrow" aria-hidden="true"></span>
+        </button>
+
+        <button id="popup-open-support" class="popup-action popup-action-yellow" type="button">
+          <span class="popup-action-icon">C</span>
+          <span class="popup-action-label" data-i18n="popupOpenSupport"></span>
+          <span class="popup-action-arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="popup-pill-row" aria-hidden="true">
+        <span class="popup-pill popup-pill-blue" data-i18n="downloadAll"></span>
+        <span class="popup-pill popup-pill-green" data-i18n="numberAll"></span>
+        <span class="popup-pill popup-pill-red" data-i18n="deleteAll"></span>
+        <span class="popup-pill popup-pill-yellow" data-i18n="supportCtaShort"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
