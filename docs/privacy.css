@@ -107,6 +107,17 @@ body {
   font-size: 15px;
 }
 
+.privacy-card a,
+.privacy-hero a {
+  color: #2354b5;
+  text-decoration: none;
+}
+
+.privacy-card a:hover,
+.privacy-hero a:hover {
+  text-decoration: underline;
+}
+
 .privacy-card ul {
   margin: 12px 0 0;
   padding-left: 20px;
@@ -114,6 +125,21 @@ body {
 
 .privacy-card li {
   margin-top: 10px;
+}
+
+.privacy-links {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.privacy-links li {
+  margin-top: 10px;
+}
+
+.privacy-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 @media (max-width: 720px) {
