@@ -31,7 +31,7 @@ const SELECTORS = {
     MINDMAP_VIEWER: 'mindmap-viewer',
     MINDMAP_TITLE: '.mindmap-title',
     MINDMAP_DOWNLOAD_BUTTON: 'button.mindmap-download-button, button[aria-label="Descargar"]',
-    MINDMAP_CLOSE_BUTTON: 'button[aria-label="Cerrar vista del mapa mental"], button.mindmap-collapse-view-button, button[aria-label="Contraer"]',
+    MINDMAP_CLOSE_BUTTON: 'button[aria-label="Cerrar vista del mapa mental"], button[aria-label="Close mindmap view"], button.mindmap-collapse-view-button, button[aria-label="Contraer"], button[aria-label="Collapse"]',
     REPORT_VIEWER_ROOT: 'report-viewer',
     TABLE_VIEWER_ROOT: 'table-viewer',
     ARTIFACT_DOCUMENT_VIEWER_ROOT: 'report-viewer, table-viewer',
@@ -72,6 +72,27 @@ const MINDMAP_MENU_ITEM_CLASS = 'nblm-mindmap-export-menu-item';
 const MINDMAP_MENU_ITEM_ATTRIBUTE = 'data-nblm-mindmap-export';
 const ARTIFACT_EXPORT_MENU_ITEM_CLASS = 'nblm-artifact-export-menu-item';
 const ARTIFACT_EXPORT_MENU_ITEM_ATTRIBUTE = 'data-nblm-artifact-export';
+const MINDMAP_LEVEL_TOLERANCE_PX = 28;
+const MINDMAP_NODE_KEY_GRANULARITY_PX = 10;
+const MINDMAP_EXPAND_ALL_LABELS = [
+    'show all nodes',
+    'expand all nodes',
+    'expand all',
+    'mostrar todos los nodos',
+    'expandir todos los nodos',
+    'expandir todo',
+    'mostrar todo'
+];
+const MINDMAP_COLLAPSE_ALL_LABELS = [
+    'show fewer nodes',
+    'collapse all nodes',
+    'collapse all',
+    'hide nodes',
+    'mostrar menos nodos',
+    'contraer todos los nodos',
+    'contraer todo',
+    'ocultar nodos'
+];
 const SOURCE_ACTION_NUMBER = 'number';
 const SOURCE_ACTION_DELETE = 'delete';
 const SOURCE_ACTION_SORT = 'sort';
@@ -1388,6 +1409,7 @@ async function handleBriefingClick() {
         previewLabelFallback: 'Artifacts to include',
         folderPlaceholderKey: 'briefingFolderPlaceholder',
         folderPlaceholderFallback: 'Portal folder name...',
+        folderHintFallback: 'Usa exactamente la misma carpeta destino donde ya están Audio, Video, Presentation e Infographic si quieres que Briefing los reutilice sin volver a descargarlos.',
         prefixLabelKey: 'briefingFilterLabel',
         prefixLabelFallback: 'Artifact prefix filter',
         prefixPlaceholderKey: 'briefingFilterPlaceholder',
@@ -1486,7 +1508,10 @@ async function startBriefingPortalProcess(folderName, selectedTitles) {
             getMessage('briefingStatusDownloading', undefined, 'Downloading selected artifacts...')
         );
 
-        const artifactCollection = await collectArtifactsToFolder(folderName, downloadTitles, { downloadOnly: true });
+        const artifactCollection = await collectArtifactsToFolder(folderName, downloadTitles, {
+            downloadOnly: true,
+            reuseExistingDownloads: true
+        });
         const notebookPayload = buildNotebookConversationExportPayload();
         const notebookExport = await requestDocumentExportDownload(
             notebookPayload.html,
@@ -3621,9 +3646,9 @@ function renderBriefingAssetExperienceSurface(asset, href) {
     }
 
     return `
-    <button class="nblm-portal-preview-button" type="button" data-viewer-kind="iframe" data-viewer-src="${href}" data-viewer-title="${escapeHtml(asset.title)}" data-viewer-label="${escapeHtml(asset.type)}">
-      <iframe src="${href}" loading="lazy" title="${escapeHtml(asset.title)}"></iframe>
-    </button>`;
+    <a class="nblm-portal-preview-button is-external" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(getMessage('briefingOpenAsset', undefined, 'Open file'))}">
+      <div class="nblm-portal-preview-placeholder">${escapeHtml(getMessage('briefingPortalOpenLocalFileSeparateTab', undefined, 'Open this local file in a separate tab to avoid browser file restrictions.'))}</div>
+    </a>`;
 }
 
 function buildBriefingPortalScript() {
@@ -3954,9 +3979,10 @@ function buildBriefingPortalScript() {
       element.preload = 'metadata';
       element.src = src || '';
     } else {
-      element = document.createElement('iframe');
-      element.src = src || '';
-      element.title = title || '';
+      if (src) {
+        window.open(src, '_blank', 'noopener,noreferrer');
+      }
+      return;
     }
 
     viewerBody.appendChild(element);
@@ -4801,6 +4827,9 @@ function showConfigModal(allTitles, options = {}) {
         const startBtnLabel = i18n(options.startBtnKey || 'startBtn', undefined, options.startBtnFallback || 'Download');
         const folderLabel = i18n(options.folderLabelKey || 'folderLabel', undefined, options.folderLabelFallback || 'Destination folder');
         const folderPlaceholder = i18n(options.folderPlaceholderKey || 'folderPlaceholder', undefined, options.folderPlaceholderFallback || 'Folder name...');
+        const folderHint = options.folderHintKey
+            ? i18n(options.folderHintKey, undefined, options.folderHintFallback || '')
+            : (options.folderHintFallback || '');
         const prefixLabel = i18n(options.prefixLabelKey || 'prefixLabel', undefined, options.prefixLabelFallback || 'Prefix filter');
         const prefixPlaceholder = i18n(options.prefixPlaceholderKey || 'prefixPlaceholder', undefined, options.prefixPlaceholderFallback || 'E.g. M-1 (leave empty to download all)');
         const prefixHint = i18n(options.prefixHintKey || 'prefixHint', undefined, options.prefixHintFallback || 'Only files whose name starts with this text will be downloaded. Leave empty to download all.');
@@ -4821,6 +4850,7 @@ function showConfigModal(allTitles, options = {}) {
             <div class="nblm-modal-body">
                 <label class="nblm-label" for="nblm-folder-input">${folderLabel}</label>
                 <input id="nblm-folder-input" class="nblm-input" type="text" value="${defaultFolderValue}" placeholder="${folderPlaceholder}" spellcheck="false" />
+                ${folderHint ? `<div class="nblm-hint">${escapeHtml(folderHint)}</div>` : ''}
 
                 <label class="nblm-label" for="nblm-prefix-input">${prefixLabel}</label>
                 <input id="nblm-prefix-input" class="nblm-input" type="text" placeholder="${prefixPlaceholder}" spellcheck="false" />
@@ -5878,9 +5908,38 @@ async function startProcess(folderName, selectedTitles) {
     isProcessing = false;
 }
 
+function canReuseExistingArtifactDownload(type, options = {}) {
+    if (!options?.reuseExistingDownloads) return false;
+    return !['Report', 'Data Table'].includes(String(type || '').trim());
+}
+
+async function findExistingArtifactDownload(folderName, title, type) {
+    if (!folderName || !title || !type) return null;
+
+    try {
+        const response = await chrome.runtime.sendMessage({
+            action: 'findExistingDownload',
+            folder: folderName,
+            title,
+            type
+        });
+
+        if (response?.status === 'found' && response?.filename) {
+            return {
+                filename: response.filename,
+                absoluteFilename: response.absoluteFilename || ''
+            };
+        }
+    } catch (error) {
+        console.warn('[NBLM] Existing download lookup failed:', error);
+    }
+
+    return null;
+}
+
 async function collectArtifactsToFolder(folderName, selectedTitles, options = {}) {
     const allItems = document.querySelectorAll(SELECTORS.ARTIFACT_LIST);
-    const titlesToDownload = [];
+    const targetsToCollect = [];
     for (const item of allItems) {
         const titleEl = item.querySelector(SELECTORS.TITLE);
         if (!titleEl) continue;
@@ -5888,14 +5947,18 @@ async function collectArtifactsToFolder(folderName, selectedTitles, options = {}
         if (shouldSkipArtifactForDownloadAndPortal(artifactType)) continue;
         const title = titleEl.innerText.trim();
         if (!selectedTitles.has(title)) continue;
-        titlesToDownload.push(title);
+        targetsToCollect.push({
+            title,
+            type: artifactType || 'Other'
+        });
     }
 
-    console.log(`[NBLM] Found ${allItems.length} total items, ${titlesToDownload.length} selected for download`);
+    console.log(`[NBLM] Found ${allItems.length} total items, ${targetsToCollect.length} selected for download`);
 
     const results = [];
-    for (let offset = 0; offset < titlesToDownload.length; offset += 1) {
-        const targetTitle = titlesToDownload[offset];
+    for (let offset = 0; offset < targetsToCollect.length; offset += 1) {
+        const target = targetsToCollect[offset];
+        const targetTitle = target.title;
         const index = offset + 1;
         if (stopRequested) break;
         if (!chrome.runtime?.id) {
@@ -5903,8 +5966,29 @@ async function collectArtifactsToFolder(folderName, selectedTitles, options = {}
             break;
         }
 
+        if (canReuseExistingArtifactDownload(target.type, options)) {
+            updateStatusUI(
+                getProgressMessage('statusProcessingProgress', index, targetsToCollect.length, 'Processing'),
+                true,
+                getMessage('briefingReuseCheckingExisting', [targetTitle], `Checking existing local file: ${targetTitle}`)
+            );
+
+            const existingDownload = await findExistingArtifactDownload(folderName, targetTitle, target.type);
+            if (existingDownload?.filename) {
+                console.log(`[NBLM] Reusing existing file for ${targetTitle}: ${existingDownload.filename}`);
+                results.push({
+                    status: 'done',
+                    title: targetTitle,
+                    type: target.type,
+                    actionKind: 'reuse_existing',
+                    filename: existingDownload.filename
+                });
+                continue;
+            }
+        }
+
         updateStatusUI(
-            getProgressMessage('statusProcessingProgress', index, titlesToDownload.length, 'Processing'),
+            getProgressMessage('statusProcessingProgress', index, targetsToCollect.length, 'Processing'),
             true,
             getMessage('statusCleaning', undefined, 'Cleaning...')
         );
@@ -5920,21 +6004,21 @@ async function collectArtifactsToFolder(folderName, selectedTitles, options = {}
 
         item.scrollIntoView({ behavior: 'smooth', block: 'center' });
         updateStatusUI(
-            getProgressMessage('statusProcessingProgress', index, titlesToDownload.length, 'Processing'),
+            getProgressMessage('statusProcessingProgress', index, targetsToCollect.length, 'Processing'),
             true,
             getMessage('statusSelecting', undefined, 'Selecting...')
         );
         await delay(900);
 
         try {
-            results.push(await processItemWithTimeout(item, index, titlesToDownload.length, folderName, options));
+            results.push(await processItemWithTimeout(item, index, targetsToCollect.length, folderName, options));
         } catch (err) {
             console.warn("[NBLM] Error:", err);
             results.push({ status: 'error', title: targetTitle, error: err?.message || String(err) });
         }
 
         updateStatusUI(
-            getProgressMessage('statusProcessingProgress', index, titlesToDownload.length, 'Processing'),
+            getProgressMessage('statusProcessingProgress', index, targetsToCollect.length, 'Processing'),
             true,
             getMessage('statusCoolingDown', undefined, 'Cooling down...')
         );
@@ -5942,7 +6026,7 @@ async function collectArtifactsToFolder(folderName, selectedTitles, options = {}
     }
 
     return {
-        totalCount: titlesToDownload.length,
+        totalCount: targetsToCollect.length,
         successCount: results.filter((result) => result?.status === 'done').length,
         results
     };
@@ -6061,16 +6145,15 @@ async function downloadVisibleMindmapPreviewForPortal(folderName, title) {
         return null;
     }
 
-    const safeBaseName = sanitizeFilename(title) || 'mindmap';
-    const targetFolder = `${folderName}/${BRIEFING_PORTAL_ASSETS_FOLDER}/mindmaps/${safeBaseName}`;
+    const bundlePaths = buildMindmapPortalBundlePaths(folderName, title);
     const clickElements = [
         downloadButton,
         downloadButton.querySelector('mat-icon')
     ].filter(Boolean);
 
     const result = await triggerExpectedBrowserDownload({
-        title: safeBaseName,
-        folder: targetFolder,
+        title: bundlePaths.bundleKey,
+        folder: bundlePaths.baseFolder,
         clickElements,
         perClickTimeoutMs: 5000,
         onStart: () => {
@@ -6092,15 +6175,24 @@ async function downloadVisibleMindmapPreviewForPortal(folderName, title) {
 async function captureMindmapBundleForPortal(folderName, target, localeInfo = getUiLocaleInfo()) {
     const safeTarget = typeof target === 'string' ? { title: target } : (target || {});
     const title = safeTarget.title || '';
+    const bundlePaths = buildMindmapPortalBundlePaths(folderName, safeTarget);
     let lastError = null;
 
     for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
             await openMindmapArtifactFromLibrary(safeTarget);
 
+            updateStatusUI(
+                getMessage('mindmapExportStatusTitle', undefined, 'Exporting mindmap'),
+                true,
+                getMessage('mindmapExportExpanding', undefined, 'Expanding visible nodes...')
+            );
+
+            await expandVisibleMindmapForExtraction();
+
             let previewFilename = '';
             try {
-                previewFilename = await downloadVisibleMindmapPreviewForPortal(folderName, title) || '';
+                previewFilename = await downloadVisibleMindmapPreviewForPortal(folderName, safeTarget) || '';
             } catch (previewError) {
                 console.warn('[NBLM-MINDMAP] NotebookLM preview download failed, using local SVG fallback:', previewError);
             }
@@ -6112,7 +6204,7 @@ async function captureMindmapBundleForPortal(folderName, target, localeInfo = ge
             );
 
             const hierarchy = await waitForMindmapHierarchy(attempt === 0 ? 15000 : 18000);
-            const bundle = buildMindmapPortalBundleFiles(folderName, title, hierarchy, localeInfo, previewFilename);
+            const bundle = buildMindmapPortalBundleFiles(bundlePaths, title, hierarchy, localeInfo, previewFilename);
             return {
                 hierarchy,
                 bundle
@@ -6130,12 +6222,10 @@ async function captureMindmapBundleForPortal(folderName, target, localeInfo = ge
     throw lastError || new Error(getMessage('mindmapExportNoSvg', undefined, 'No visible NotebookLM mindmap could be extracted.'));
 }
 
-function buildMindmapPortalBundleFiles(folderName, title, hierarchy, localeInfo = getUiLocaleInfo(), previewFilenameOverride = '') {
-    const safeBaseName = sanitizeFilename(title) || 'mindmap';
-    const baseFolder = `${folderName}/${BRIEFING_PORTAL_ASSETS_FOLDER}/mindmaps/${safeBaseName}`;
-    const generatedPreviewFilename = `${baseFolder}/${safeBaseName}.svg`;
-    const interactiveFilename = `${baseFolder}/${safeBaseName}.html`;
-    const dataFilename = `${baseFolder}/${safeBaseName}.json`;
+function buildMindmapPortalBundleFiles(bundlePaths, title, hierarchy, localeInfo = getUiLocaleInfo(), previewFilenameOverride = '') {
+    const generatedPreviewFilename = bundlePaths?.generatedPreviewFilename || '';
+    const interactiveFilename = bundlePaths?.interactiveFilename || '';
+    const dataFilename = bundlePaths?.dataFilename || '';
     const jsonPayload = buildMindmapJsonPayload(hierarchy, title);
     const previewFilename = isMindmapPreviewImageFilename(previewFilenameOverride)
         ? previewFilenameOverride
@@ -6794,7 +6884,7 @@ function getMindmapFormatDefinitions() {
         {
             id: 'mm',
             extension: 'mm',
-            mimeType: 'application/xml;charset=utf-8',
+            mimeType: 'text/plain;charset=utf-8',
             label: getMessage('mindmapFormatMmLabel', undefined, 'FreeMind (.mm)'),
             description: getMessage('mindmapFormatMmDescription', undefined, 'Classic open mindmap format compatible with FreeMind and many importers.')
         },
@@ -6834,6 +6924,14 @@ async function exportMindmapArtifact(context, selectedFormatIds) {
         );
 
         await openMindmapArtifactFromLibrary({ title: artifactTitle });
+
+        updateStatusUI(
+            getMessage('mindmapExportStatusTitle', undefined, 'Exporting mindmap'),
+            false,
+            getMessage('mindmapExportExpanding', undefined, 'Expanding visible nodes...')
+        );
+
+        await expandVisibleMindmapForExtraction();
 
         updateStatusUI(
             getMessage('mindmapExportStatusTitle', undefined, 'Exporting mindmap'),
@@ -7081,14 +7179,49 @@ function findVisibleArtifactCloseButton() {
     return null;
 }
 
+function readMindmapCloseCandidateText(element) {
+    if (!element) return '';
+
+    const relatedElements = [
+        element,
+        element.closest?.('button, [role="button"]'),
+        ...Array.from(element.querySelectorAll?.('[aria-label], [aria-description], [title], [mattooltip], mat-icon, span, div') || [])
+    ].filter(Boolean);
+
+    const parts = relatedElements
+        .map((node) => readActionText(node))
+        .filter(Boolean);
+
+    return normalizeText(parts.join(' '));
+}
+
 function findVisibleMindmapCloseButton() {
     const viewer = getVisibleMindmapViewer();
     if (!viewer) return null;
 
+    const exactButtons = Array.from(document.querySelectorAll(SELECTORS.MINDMAP_CLOSE_BUTTON))
+        .filter((button) => isElementVisible(button));
+    if (exactButtons.length > 0) {
+        return exactButtons[0];
+    }
+
+    const iconCloseButtons = Array.from(document.querySelectorAll('button, [role="button"]'))
+        .filter((button) => {
+            if (!isElementVisible(button)) return false;
+            const iconTexts = Array.from(button.querySelectorAll('mat-icon'))
+                .map((icon) => normalizeText(icon.innerText))
+                .filter(Boolean);
+            return iconTexts.includes('collapse_content');
+        });
+    if (iconCloseButtons.length > 0) {
+        return iconCloseButtons[0];
+    }
+
     const candidateRoots = [
         viewer.closest('studio-panel'),
         viewer.closest('.studio-panel-modal'),
-        viewer
+        viewer,
+        document
     ].filter(Boolean);
 
     const prioritizedPredicates = [
@@ -7100,13 +7233,23 @@ function findVisibleMindmapCloseButton() {
         for (const root of candidateRoots) {
             const buttons = root.querySelectorAll([
                 SELECTORS.MINDMAP_CLOSE_BUTTON,
-                'button[aria-label]',
-                'button[title]'
+                'button',
+                '[role="button"]',
+                '[mattooltip]',
+                '[aria-label]',
+                '[title]',
+                '.mat-mdc-icon-button',
+                '.mdc-icon-button',
+                '.mat-mdc-button-persistent-ripple',
+                '.mdc-icon-button__ripple'
             ].join(', '));
 
-            for (const button of buttons) {
+            for (const candidate of buttons) {
+                if (!isElementVisible(candidate)) continue;
+                const button = candidate.closest?.('button, [role="button"]') || candidate;
                 if (!isElementVisible(button)) continue;
-                const label = readActionText(button);
+
+                const label = readMindmapCloseCandidateText(button);
                 const iconTexts = Array.from(button.querySelectorAll('mat-icon'))
                     .map((icon) => normalizeText(icon.innerText))
                     .filter(Boolean);
@@ -7193,6 +7336,116 @@ function findVisibleBackButton() {
     return null;
 }
 
+function isMindmapCollapseAllLabel(label) {
+    const normalizedLabel = normalizeText(label);
+    if (!normalizedLabel) return false;
+    return MINDMAP_COLLAPSE_ALL_LABELS.some(keyword => normalizedLabel.includes(normalizeText(keyword)));
+}
+
+function isMindmapExpandAllLabel(label) {
+    const normalizedLabel = normalizeText(label);
+    if (!normalizedLabel || isMindmapCollapseAllLabel(normalizedLabel)) return false;
+    return MINDMAP_EXPAND_ALL_LABELS.some(keyword => normalizedLabel.includes(normalizeText(keyword)));
+}
+
+function readMindmapExpandCandidateText(element) {
+    if (!element) return '';
+
+    const relatedElements = [
+        element,
+        element.closest?.('button, [role="button"]'),
+        ...Array.from(element.querySelectorAll?.('[aria-label], [aria-description], [title], [mattooltip], mat-icon, span, div') || [])
+    ].filter(Boolean);
+
+    const parts = relatedElements
+        .map((node) => readActionText(node))
+        .filter(Boolean);
+
+    return normalizeText(parts.join(' '));
+}
+
+function findVisibleMindmapExpandAllButton() {
+    const roots = [
+        getVisibleMindmapViewer(),
+        getVisibleMindmapViewer()?.closest?.(SELECTORS.ARTIFACT_VIEWER),
+        document
+    ].filter(Boolean);
+    const candidates = new Set();
+
+    roots.forEach((root) => {
+        root.querySelectorAll?.('button, [role="button"], [mattooltip], [aria-label], [title], .mat-mdc-icon-button, .mdc-icon-button, .mat-mdc-button-persistent-ripple, .mdc-icon-button__ripple')
+            .forEach((candidate) => candidates.add(candidate));
+    });
+
+    for (const candidate of candidates) {
+        if (!(candidate instanceof Element) || !isElementVisible(candidate)) continue;
+        const label = readMindmapExpandCandidateText(candidate);
+        if (!isMindmapExpandAllLabel(label)) continue;
+        return candidate.closest?.('button, [role="button"]') || candidate;
+    }
+
+    return null;
+}
+
+function countVisibleMindmapNodesForExtraction() {
+    try {
+        const svgElements = getMindmapCandidateSvgElements();
+        if (svgElements.length === 0) return 0;
+        return extractMindmapNodes(svgElements).length;
+    } catch {
+        return 0;
+    }
+}
+
+async function waitForVisibleMindmapNodeCountToSettle(baselineCount = 0, timeout = 5000) {
+    const start = Date.now();
+    let lastCount = -1;
+    let bestCount = baselineCount;
+    let stableSamples = 0;
+
+    while (Date.now() - start < timeout) {
+        const currentCount = countVisibleMindmapNodesForExtraction();
+        bestCount = Math.max(bestCount, currentCount);
+
+        if (currentCount === lastCount) {
+            stableSamples += 1;
+        } else {
+            stableSamples = 0;
+        }
+
+        if (bestCount > baselineCount && stableSamples >= 2) break;
+
+        lastCount = currentCount;
+        await delay(250);
+    }
+
+    return Math.max(bestCount, countVisibleMindmapNodesForExtraction());
+}
+
+async function expandVisibleMindmapForExtraction(timeout = 6000) {
+    const start = Date.now();
+    let expandButton = null;
+
+    while (Date.now() - start < Math.min(timeout, 2500)) {
+        expandButton = findVisibleMindmapExpandAllButton();
+        if (expandButton) break;
+        await delay(200);
+    }
+
+    if (!expandButton) return false;
+
+    const beforeCount = countVisibleMindmapNodesForExtraction();
+    const beforeLabel = readActionText(expandButton) || '<no-label>';
+    console.log(`[NBLM-MINDMAP] Expand-all button detected: ${beforeLabel}. Visible nodes before expand: ${beforeCount}`);
+
+    await hardClick(expandButton);
+    await delay(180);
+
+    const afterCount = await waitForVisibleMindmapNodeCountToSettle(beforeCount, Math.max(1800, timeout));
+    console.log(`[NBLM-MINDMAP] Visible nodes after expand attempt: ${afterCount}`);
+    return afterCount > beforeCount;
+}
+
 async function waitForMindmapHierarchy(timeout = 15000) {
     const start = Date.now();
     let lastError = null;
@@ -7232,9 +7485,9 @@ function serializeMindmapForFormat(hierarchy, artifactTitle, formatId) {
         case 'mm':
             return convertMindmapToFreeMind(hierarchy);
         case 'opml':
-            return convertMindmapToOPML(hierarchy);
+            return convertMindmapToOPML(hierarchy, artifactTitle);
         case 'xml':
-            return convertMindmapToGenericXml(hierarchy);
+            return convertMindmapToGenericXml(hierarchy, artifactTitle);
         case 'md':
             return convertMindmapToMarkdown(hierarchy);
         default:
@@ -8035,8 +8288,12 @@ function convertMindmapToFreeMind(hierarchy) {
 
 function renderFreeMindNode(node, allNodes, depth) {
     const indent = '  '.repeat(depth);
-    let xml = `${indent}<node ID="${escapeXml(node.id)}" TEXT="${escapeXml(node.text)}">\n`;
     const children = allNodes.filter(child => child.parentId === node.id);
+    if (children.length === 0) {
+        return `${indent}<node ID="${escapeXml(node.id)}" TEXT="${escapeXml(node.text)}" />\n`;
+    }
+
+    let xml = `${indent}<node ID="${escapeXml(node.id)}" TEXT="${escapeXml(node.text)}">\n`;
     for (const child of children) {
         xml += renderFreeMindNode(child, allNodes, depth + 1);
     }
@@ -8044,9 +8301,10 @@ function renderFreeMindNode(node, allNodes, depth) {
     return xml;
 }
 
-function convertMindmapToGenericXml(hierarchy) {
+function convertMindmapToGenericXml(hierarchy, artifactTitle = '') {
+    const documentTitle = artifactTitle || hierarchy.rootNode?.text || 'Mindmap';
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-    xml += `<mindmap title="${escapeXml(hierarchy.rootNode?.text || 'Mindmap')}" source="NotebookLM" exportedAt="${escapeXml(new Date().toISOString())}">\n`;
+    xml += `<mindmap title="${escapeXml(documentTitle)}" source="NotebookLM" exportedAt="${escapeXml(new Date().toISOString())}">\n`;
     xml += renderGenericXmlNode(hierarchy.rootNode, hierarchy.nodes, 1);
     xml += `</mindmap>\n`;
     return xml;
@@ -8054,8 +8312,12 @@ function convertMindmapToGenericXml(hierarchy) {
 
 function renderGenericXmlNode(node, allNodes, depth) {
     const indent = '  '.repeat(depth);
-    let xml = `${indent}<node id="${escapeXml(node.id)}" text="${escapeXml(node.text)}" level="${node.level || 0}">\n`;
     const children = allNodes.filter(child => child.parentId === node.id);
+    if (children.length === 0) {
+        return `${indent}<node id="${escapeXml(node.id)}" text="${escapeXml(node.text)}" level="${node.level || 0}" />\n`;
+    }
+
+    let xml = `${indent}<node id="${escapeXml(node.id)}" text="${escapeXml(node.text)}" level="${node.level || 0}">\n`;
     for (const child of children) {
         xml += renderGenericXmlNode(child, allNodes, depth + 1);
     }
@@ -8063,11 +8325,12 @@ function renderGenericXmlNode(node, allNodes, depth) {
     return xml;
 }
 
-function convertMindmapToOPML(hierarchy) {
+function convertMindmapToOPML(hierarchy, artifactTitle = '') {
+    const documentTitle = artifactTitle || hierarchy.rootNode?.text || 'Mindmap';
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<opml version="2.0">\n`;
     xml += `  <head>\n`;
-    xml += `    <title>${escapeXml(hierarchy.rootNode?.text || 'Mindmap')}</title>\n`;
+    xml += `    <title>${escapeXml(documentTitle)}</title>\n`;
     xml += `    <dateCreated>${escapeXml(new Date().toUTCString())}</dateCreated>\n`;
     xml += `    <generator>NBLM Toolkit for NotebookLM</generator>\n`;
     xml += `  </head>\n`;
@@ -8080,8 +8343,12 @@ function convertMindmapToOPML(hierarchy) {
 
 function renderOpmlNode(node, allNodes, depth) {
     const indent = '  '.repeat(depth);
-    let xml = `${indent}<outline text="${escapeXml(node.text)}">\n`;
     const children = allNodes.filter(child => child.parentId === node.id);
+    if (children.length === 0) {
+        return `${indent}<outline text="${escapeXml(node.text)}" />\n`;
+    }
+
+    let xml = `${indent}<outline text="${escapeXml(node.text)}">\n`;
     for (const child of children) {
         xml += renderOpmlNode(child, allNodes, depth + 1);
     }
@@ -8113,6 +8380,52 @@ function sanitizeFilename(value) {
         .replace(/\s+/g, ' ')
         .replace(/\.+$/g, '')
         .substring(0, 120);
+}
+
+function createStableShortHash(value) {
+    let hash = 2166136261;
+    const input = String(value || '');
+
+    for (let index = 0; index < input.length; index += 1) {
+        hash ^= input.charCodeAt(index);
+        hash = Math.imul(hash, 16777619);
+    }
+
+    return (hash >>> 0).toString(36).padStart(7, '0').slice(0, 7);
+}
+
+function createCompactAsciiSlug(value, fallback = 'item', maxLength = 32) {
+    const normalized = normalizeText(value)
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, Math.max(8, maxLength))
+        .replace(/-+$/g, '');
+
+    return normalized || fallback;
+}
+
+// Keep local mindmap bundle paths short so Windows file:// previews stay under browser path limits.
+function buildMindmapPortalBundlePaths(folderName, target) {
+    const safeTarget = typeof target === 'string' ? { title: target } : (target || {});
+    const title = String(safeTarget.title || '');
+    const fallbackOrder = Number.isInteger(safeTarget.fallbackOrder)
+        ? safeTarget.fallbackOrder + 1
+        : null;
+    const bundlePrefix = fallbackOrder !== null
+        ? `m${String(fallbackOrder).padStart(2, '0')}`
+        : 'mindmap';
+    const bundleSlug = createCompactAsciiSlug(title, 'mindmap', 28);
+    const bundleHash = createStableShortHash(`${fallbackOrder ?? ''}|${title}`);
+    const bundleKey = `${bundlePrefix}-${bundleSlug}-${bundleHash}`;
+    const baseFolder = `${folderName}/${BRIEFING_PORTAL_ASSETS_FOLDER}/mindmaps/${bundleKey}`;
+
+    return {
+        bundleKey,
+        baseFolder,
+        generatedPreviewFilename: `${baseFolder}/${bundleKey}.svg`,
+        interactiveFilename: `${baseFolder}/${bundleKey}.html`,
+        dataFilename: `${baseFolder}/${bundleKey}.json`
+    };
 }
 
 function escapeXml(text) {
@@ -8183,14 +8496,16 @@ function extractMindmapNodes(svgElements) {
             ...svg.querySelectorAll('g.node'),
             ...svg.querySelectorAll('g[class*="node"]'),
             ...svg.querySelectorAll('g[transform] text'),
-            ...svg.querySelectorAll('text.node-name')
+            ...svg.querySelectorAll('text.node-name'),
+            ...svg.querySelectorAll('g[transform] foreignObject'),
+            ...svg.querySelectorAll('foreignObject')
         ]);
 
         candidates.forEach((candidate) => {
             const node = extractMindmapNode(candidate, nodeIndex);
             if (!node) return;
 
-            const key = `${normalizeText(node.text)}|${Math.round(node.position.x / 5)}|${Math.round(node.position.y / 5)}`;
+            const key = `${normalizeText(node.text)}|${Math.round(node.position.x / MINDMAP_NODE_KEY_GRANULARITY_PX)}|${Math.round(node.position.y / MINDMAP_NODE_KEY_GRANULARITY_PX)}`;
             if (seenKeys.has(key)) return;
 
             seenKeys.add(key);
@@ -8202,16 +8517,49 @@ function extractMindmapNodes(svgElements) {
     return allNodes;
 }
 
+function extractMindmapNodeText(element) {
+    if (!element) return '';
+
+    const directText = (element.textContent || '').replace(/\s+/g, ' ').trim();
+    if (isValidMindmapText(directText)) return directText;
+
+    const textCandidateSelectors = [
+        'text.node-name',
+        'text',
+        'foreignObject',
+        'foreignObject *',
+        '[data-node-label]',
+        '[aria-label]'
+    ];
+
+    for (const selector of textCandidateSelectors) {
+        const candidate = element.querySelector?.(selector);
+        if (!candidate) continue;
+        const candidateText = (candidate.textContent || candidate.getAttribute?.('aria-label') || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (isValidMindmapText(candidateText)) {
+            return candidateText;
+        }
+    }
+
+    return directText;
+}
+
 function extractMindmapNode(element, nodeIndex) {
     let text = '';
     let actualElement = element;
+    const tagName = element.tagName?.toLowerCase();
 
-    if (element.tagName?.toLowerCase() === 'text') {
-        text = element.textContent?.trim() || '';
-        actualElement = element.closest('g.node') || element.parentElement || element;
+    if (tagName === 'text' || tagName === 'tspan' || tagName === 'foreignobject') {
+        text = extractMindmapNodeText(element);
+        actualElement = element.closest('g.node')
+            || element.closest('g[class*="node"]')
+            || element.closest('g[transform]')
+            || element.parentElement
+            || element;
     } else {
-        const textElement = element.querySelector('text.node-name') || element.querySelector('text');
-        text = textElement?.textContent?.trim() || '';
+        text = extractMindmapNodeText(element);
     }
 
     if (!isValidMindmapText(text)) return null;
@@ -8229,74 +8577,103 @@ function extractMindmapNode(element, nodeIndex) {
     };
 }
 
-function getMindmapNodePosition(element) {
-    let x = 0;
-    let y = 0;
+function buildMindmapBoundsFromRect(rect) {
+    if (!rect) return null;
+    const width = Number.isFinite(rect.width) ? rect.width : Math.max(0, (rect.right || 0) - (rect.left || 0));
+    const height = Number.isFinite(rect.height) ? rect.height : Math.max(0, (rect.bottom || 0) - (rect.top || 0));
+    const left = Number.isFinite(rect.left) ? rect.left : 0;
+    const top = Number.isFinite(rect.top) ? rect.top : 0;
+    const right = Number.isFinite(rect.right) ? rect.right : left + width;
+    const bottom = Number.isFinite(rect.bottom) ? rect.bottom : top + height;
+    return {
+        left,
+        top,
+        right,
+        bottom,
+        width,
+        height,
+        centerX: left + width / 2,
+        centerY: top + height / 2
+    };
+}
 
-    const transform = element?.getAttribute?.('transform');
-    if (transform) {
-        const match = transform.match(/translate\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/);
-        if (match) {
-            x = Number.parseFloat(match[1]) || 0;
-            y = Number.parseFloat(match[2]) || 0;
-            return { x, y };
+function getSvgViewportPoint(element, x, y) {
+    if (!element) return { x, y };
+
+    try {
+        const matrix = typeof element.getScreenCTM === 'function' ? element.getScreenCTM() : null;
+        if (!matrix) return { x, y };
+
+        if (typeof DOMPoint === 'function') {
+            const point = new DOMPoint(x, y).matrixTransform(matrix);
+            return { x: point.x, y: point.y };
         }
-    }
 
-    x = Number.parseFloat(element?.getAttribute?.('x') || '0') || 0;
-    y = Number.parseFloat(element?.getAttribute?.('y') || '0') || 0;
-
-    if (x === 0 && y === 0) {
-        try {
-            const rect = element?.getBoundingClientRect?.();
-            const svgRect = element?.closest?.('svg')?.getBoundingClientRect?.();
-            if (rect && svgRect) {
-                x = rect.left - svgRect.left;
-                y = rect.top - svgRect.top;
-            }
-        } catch { }
-    }
+        const ownerSvg = element.ownerSVGElement || (element.tagName?.toLowerCase() === 'svg' ? element : element.closest?.('svg'));
+        if (ownerSvg && typeof ownerSvg.createSVGPoint === 'function') {
+            const point = ownerSvg.createSVGPoint();
+            point.x = x;
+            point.y = y;
+            const transformed = point.matrixTransform(matrix);
+            return { x: transformed.x, y: transformed.y };
+        }
+    } catch { }
 
     return { x, y };
 }
 
-function getMindmapNodeBounds(element, position) {
-    try {
-        const rect = element.querySelector?.('rect');
-        if (rect) {
-            const x = (Number.parseFloat(rect.getAttribute('x') || '0') || 0) + position.x;
-            const y = (Number.parseFloat(rect.getAttribute('y') || '0') || 0) + position.y;
-            const width = Number.parseFloat(rect.getAttribute('width') || '0') || 0;
-            const height = Number.parseFloat(rect.getAttribute('height') || '0') || 0;
+function getMindmapElementViewportBounds(element) {
+    if (!element) return null;
 
-            return {
-                left: x,
-                top: y,
-                right: x + width,
-                bottom: y + height,
-                width,
-                height,
-                centerX: x + width / 2,
-                centerY: y + height / 2
-            };
+    try {
+        const rect = element.getBoundingClientRect?.();
+        if (rect && (rect.width > 0 || rect.height > 0)) {
+            return buildMindmapBoundsFromRect(rect);
         }
     } catch { }
 
     try {
         if (typeof element.getBBox === 'function') {
             const bbox = element.getBBox();
-            return {
-                left: bbox.x + position.x,
-                top: bbox.y + position.y,
-                right: bbox.x + bbox.width + position.x,
-                bottom: bbox.y + bbox.height + position.y,
-                width: bbox.width,
-                height: bbox.height,
-                centerX: bbox.x + bbox.width / 2 + position.x,
-                centerY: bbox.y + bbox.height / 2 + position.y
-            };
+            const corners = [
+                getSvgViewportPoint(element, bbox.x, bbox.y),
+                getSvgViewportPoint(element, bbox.x + bbox.width, bbox.y),
+                getSvgViewportPoint(element, bbox.x, bbox.y + bbox.height),
+                getSvgViewportPoint(element, bbox.x + bbox.width, bbox.y + bbox.height)
+            ];
+            const xs = corners.map((point) => point.x).filter(Number.isFinite);
+            const ys = corners.map((point) => point.y).filter(Number.isFinite);
+            if (xs.length && ys.length) {
+                return buildMindmapBoundsFromRect({
+                    left: Math.min(...xs),
+                    top: Math.min(...ys),
+                    right: Math.max(...xs),
+                    bottom: Math.max(...ys)
+                });
+            }
         }
     } catch { }
+
+    return null;
+}
+
+function getMindmapNodePosition(element) {
+    const viewportBounds = getMindmapElementViewportBounds(element);
+    if (viewportBounds) {
+        return {
+            x: viewportBounds.left,
+            y: viewportBounds.top
+        };
+    }
+
+    const x = Number.parseFloat(element?.getAttribute?.('x') || '0') || 0;
+    const y = Number.parseFloat(element?.getAttribute?.('y') || '0') || 0;
+    return { x, y };
+}
+
+function getMindmapNodeBounds(element, position) {
+    const preciseBounds = getMindmapElementViewportBounds(element.querySelector?.('rect')) || getMindmapElementViewportBounds(element);
+    if (preciseBounds) return preciseBounds;
 
     return {
         left: position.x - 20,
@@ -8318,16 +8695,42 @@ function getMindmapConnectionPoints(bounds) {
 }
 
 function groupMindmapNodesByXLevel(nodes) {
-    const tolerance = 5;
-    const grouped = {};
+    const groupedLevels = [];
 
-    nodes.forEach((node) => {
-        const levelX = Math.round(node.position.x / tolerance) * tolerance;
-        grouped[levelX] ||= [];
-        grouped[levelX].push(node);
-    });
+    nodes
+        .slice()
+        .sort((left, right) => left.position.x - right.position.x)
+        .forEach((node) => {
+            let level = groupedLevels.find((candidate) => Math.abs(candidate.centerX - node.position.x) <= MINDMAP_LEVEL_TOLERANCE_PX);
+            if (!level) {
+                level = {
+                    centerX: node.position.x,
+                    nodes: []
+                };
+                groupedLevels.push(level);
+            }
 
-    return grouped;
+            level.nodes.push(node);
+            const totalX = level.nodes.reduce((sum, currentNode) => sum + currentNode.position.x, 0);
+            level.centerX = totalX / level.nodes.length;
+        });
+
+    return Object.fromEntries(
+        groupedLevels
+            .sort((left, right) => left.centerX - right.centerX)
+            .map((level) => [
+                Math.round(level.centerX),
+                level.nodes.slice().sort((left, right) => left.position.y - right.position.y)
+            ])
+    );
+}
+
+function findMindmapLevelIndex(xLevels, x) {
+    return xLevels.findIndex((levelX) => Math.abs(levelX - x) <= MINDMAP_LEVEL_TOLERANCE_PX);
+}
+
+function isMindmapNodeAtLevel(nodeX, levelX) {
+    return Math.abs(nodeX - levelX) <= MINDMAP_LEVEL_TOLERANCE_PX;
 }
 
 function extractMindmapConnections(svgElements, allNodes) {
@@ -8350,6 +8753,11 @@ function extractMindmapConnections(svgElements, allNodes) {
     return connections;
 }
 
+function normalizeMindmapConnectionPoint(element, point) {
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+    return getSvgViewportPoint(element, point.x, point.y);
+}
+
 function parseMindmapConnection(element, allNodes) {
     const tagName = element.tagName?.toLowerCase();
     let startPoint = null;
@@ -8358,23 +8766,23 @@ function parseMindmapConnection(element, allNodes) {
     if (tagName === 'path') {
         const points = parseMindmapPathData(element.getAttribute('d'));
         if (points.length >= 2) {
-            startPoint = points[0];
-            endPoint = points[points.length - 1];
+            startPoint = normalizeMindmapConnectionPoint(element, points[0]);
+            endPoint = normalizeMindmapConnectionPoint(element, points[points.length - 1]);
         }
     } else if (tagName === 'line') {
-        startPoint = {
+        startPoint = normalizeMindmapConnectionPoint(element, {
             x: Number.parseFloat(element.getAttribute('x1') || '0') || 0,
             y: Number.parseFloat(element.getAttribute('y1') || '0') || 0
-        };
-        endPoint = {
+        });
+        endPoint = normalizeMindmapConnectionPoint(element, {
             x: Number.parseFloat(element.getAttribute('x2') || '0') || 0,
             y: Number.parseFloat(element.getAttribute('y2') || '0') || 0
-        };
+        });
     } else if (tagName === 'polyline') {
         const points = parseMindmapPolylinePoints(element.getAttribute('points'));
         if (points.length >= 2) {
-            startPoint = points[0];
-            endPoint = points[points.length - 1];
+            startPoint = normalizeMindmapConnectionPoint(element, points[0]);
+            endPoint = normalizeMindmapConnectionPoint(element, points[points.length - 1]);
         }
     }
 
@@ -8486,8 +8894,8 @@ function buildMindmapParentChildMap(connections, nodesByLevel, allNodes) {
     const xLevels = Object.keys(nodesByLevel).map(Number).sort((left, right) => left - right);
 
     connections.forEach(({ parentNode, childNode }) => {
-        const parentLevelIndex = xLevels.findIndex(levelX => Math.abs(levelX - parentNode.position.x) <= 5);
-        const childLevelIndex = xLevels.findIndex(levelX => Math.abs(levelX - childNode.position.x) <= 5);
+        const parentLevelIndex = findMindmapLevelIndex(xLevels, parentNode.position.x);
+        const childLevelIndex = findMindmapLevelIndex(xLevels, childNode.position.x);
         if (parentLevelIndex === -1 || childLevelIndex !== parentLevelIndex + 1) return;
 
         const existingParentId = childToParentMap.get(childNode.id);
@@ -8546,8 +8954,8 @@ function buildMindmapHierarchy(allNodes, parentChildMap, nodesByLevel) {
             const childNode = allNodes.find(node => node.id === childId);
             if (!parentNode || !childNode) return;
 
-            const parentLevelIndex = xLevels.findIndex(levelX => Math.abs(levelX - parentNode.position.x) <= 5);
-            const childLevelIndex = xLevels.findIndex(levelX => Math.abs(levelX - childNode.position.x) <= 5);
+            const parentLevelIndex = findMindmapLevelIndex(xLevels, parentNode.position.x);
+            const childLevelIndex = findMindmapLevelIndex(xLevels, childNode.position.x);
             if (childLevelIndex !== parentLevelIndex + 1) return;
 
             hierarchyNodes.push({
@@ -8636,13 +9044,13 @@ function findMindmapRootNode(nodesByLevel) {
 }
 
 function findMindmapParentByLevel(orphanNode, hierarchyNodes, allNodes, xLevels) {
-    const orphanLevelIndex = xLevels.findIndex(levelX => Math.abs(levelX - orphanNode.position.x) <= 5);
+    const orphanLevelIndex = findMindmapLevelIndex(xLevels, orphanNode.position.x);
     if (orphanLevelIndex <= 0) return hierarchyNodes[0];
 
     const candidateX = xLevels[orphanLevelIndex - 1];
     const candidateParents = hierarchyNodes.filter((hierarchyNode) => {
         const originalNode = allNodes.find(node => node.id === hierarchyNode.id);
-        return originalNode && Math.abs(originalNode.position.x - candidateX) <= 5;
+        return originalNode && isMindmapNodeAtLevel(originalNode.position.x, candidateX);
     });
 
     if (candidateParents.length === 0) return hierarchyNodes[0];

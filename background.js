@@ -39,6 +39,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         return true;
     }
 
+    if (request.action === 'findExistingDownload') {
+        findExistingDownloadForArtifact(request)
+            .then((result) => sendResponse(result))
+            .catch((error) => sendResponse({ error: error.message }));
+        return true;
+    }
+
     if (request.action === 'getDownloadMetadata') {
         getDownloadMetadata(request.downloadId)
             .then((result) => sendResponse(result))
@@ -501,8 +508,12 @@ function normalizeDownloadId(downloadId) {
 }
 
 async function searchDownloadsById(downloadId) {
+    return searchDownloads({ id: downloadId });
+}
+
+async function searchDownloads(query = {}) {
     return new Promise((resolve, reject) => {
-        chrome.downloads.search({ id: downloadId }, (results) => {
+        chrome.downloads.search(query, (results) => {
             if (chrome.runtime.lastError) {
                 reject(new Error(chrome.runtime.lastError.message));
                 return;
@@ -510,6 +521,44 @@ async function searchDownloadsById(downloadId) {
             resolve(Array.isArray(results) ? results : []);
         });
     });
+}
+
+async function findExistingDownloadForArtifact(request) {
+    const folder = sanitizeDownloadPath(request.folder || '');
+    const type = sanitizePathSegment(request.type || '');
+    const title = sanitizePathSegment(request.title || '');
+    if (!folder || !type || !title) {
+        return { status: 'missing' };
+    }
+
+    const escapedFolder = folder
+        .split('/')
+        .filter(Boolean)
+        .map((segment) => escapeRegex(segment))
+        .join('[\\\\/]');
+    const escapedType = escapeRegex(type);
+    const escapedTitle = escapeRegex(title);
+    const filenameRegex = `[\\\\/]${escapedFolder}[\\\\/]${escapedType}[\\\\/]${escapedTitle}( \\(\\d+\\))?\\.[^\\\\/.]+$`;
+
+    const results = await searchDownloads({
+        state: 'complete',
+        exists: true,
+        filenameRegex,
+        orderBy: ['-startTime'],
+        limit: 20
+    });
+
+    const match = results.find((item) => String(item?.filename || '').trim());
+    if (!match?.filename) {
+        return { status: 'missing' };
+    }
+
+    return {
+        status: 'found',
+        downloadId: match.id || null,
+        filename: buildRelativeDownloadFilename(match.filename, folder),
+        absoluteFilename: match.filename
+    };
 }
 
 function buildFileUrlFromPath(filename) {
@@ -522,6 +571,20 @@ function buildFileUrlFromPath(filename) {
     }
 
     return encodeURI(`file://${slashPath}`);
+}
+
+function buildRelativeDownloadFilename(absoluteFilename, folder) {
+    const normalizedAbsolute = String(absoluteFilename || '').replace(/\\/g, '/');
+    const normalizedFolder = sanitizeDownloadPath(folder || '');
+    if (!normalizedAbsolute || !normalizedFolder) return '';
+
+    const marker = `/${normalizedFolder.toLowerCase()}/`;
+    const matchIndex = normalizedAbsolute.toLowerCase().lastIndexOf(marker);
+    if (matchIndex >= 0) {
+        return normalizedAbsolute.slice(matchIndex + 1);
+    }
+
+    return '';
 }
 
 function removeQueuedGeneratedFilename(filename) {
@@ -595,6 +658,10 @@ function sanitizePathSegment(value) {
     return String(value || '')
         .replace(/[<>:"/\\|?*\u0000-\u001F]/g, '-')
         .trim();
+}
+
+function escapeRegex(value) {
+    return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function delay(timeoutMs) {
